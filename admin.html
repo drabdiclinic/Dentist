@@ -10,9 +10,10 @@
 <div style="display:flex;align-items:center"><div id="bw" style="position:relative"><button class="bell" onclick="toggleN()" aria-label="اعلان‌ها"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>اعلان‌ها<b id="bc" hidden>۰</b></button>
 <div class="np" id="np" hidden><h4>اعلان‌ها (اقساط سررسیدشده)</h4><div id="nl"></div></div></div>
 <a href="index.html" style="margin-left:16px">مشاهده سایت</a><a href="#" onclick="sb.auth.signOut().then(()=>location.reload())">خروج</a></div></div></div>
-<div class="w"><div class="tabs"><button id="t1" class="on" onclick="tab(1)">درخواست‌های نوبت</button><button id="t2" onclick="tab(2)">پرونده بیماران</button><button id="t3" onclick="tab(3)">تقویم نوبت‌دهی</button><button id="t4" onclick="tab(4)">کادرهای صفحه اصلی</button></div>
+<div class="w"><div class="tabs"><button id="t1" class="on" onclick="tab(1)">درخواست‌های نوبت</button><button id="t2" onclick="tab(2)">پرونده بیماران</button><button id="t3" onclick="tab(3)">تقویم نوبت‌دهی</button><button id="t4" onclick="tab(4)">کادرهای صفحه اصلی</button><button id="t5" onclick="tab(5)">تصویر اول سایت</button></div>
 <div id="p1" class="tw"></div>
 <div id="p4" hidden><p class="sub">پنج کادر بالای بخش خدمات در سایت. عکس به نسبت ۴ به ۳ بریده و فشرده می‌شود. متن و عنوان با تغییر، خودکار ذخیره می‌شود.</p><div class="hg" id="hg"></div></div>
+<div id="p5" hidden><div class="card hero-image-admin"><h2>تصویر اصلی صفحه اول</h2><p class="sub">تصویری که در بخش ابتدایی سایت کنار متن معرفی پزشک نمایش داده می‌شود. فایل PNG شفاف هم پشتیبانی می‌شود.</p><div class="hero-image-preview"><img id="heroPreview" src="assets/doctor.png" alt="پیش‌نمایش تصویر اصلی"></div><div class="row"><label class="btn s">انتخاب تصویر جدید<input id="heroFile" type="file" accept="image/*" hidden onchange="uploadHero(this)"></label><button class="btn s o" type="button" onclick="resetHero()">بازگشت به تصویر پیش‌فرض</button></div><p id="heroStatus" role="status" class="sub" style="margin:8px 0 0"></p></div></div>
 <div id="p3" hidden><div class="card"><h3>روزهای هفته‌ای که نوبت نداریم</h3><p class="sub">روی روز بزنید تا قرمز (بدون نوبت) شود؛ دوباره بزنید تا عادی شود.</p><div class="wk" id="wk"></div></div>
 <div class="card adc" style="margin-top:16px"><h3>تاریخ‌های خاص</h3><p class="sub">روی هر تاریخ بزنید تا قرمز شود. در سایت، روزهای قرمز قابل انتخاب نیستند.</p><div id="ac"></div></div></div>
 <div id="p2" hidden>
@@ -33,11 +34,11 @@ const today=()=>{const t=jtoday();return jstr(t.y,t.m,t.d)};
 const nj=s=>{const a=dg(s).split(/\D+/).filter(Boolean).map(Number);return a.length>=3?jstr(a[0],a[1],a[2]):null};
 async function login(){if(!sb)return;const{error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});if(error)$('er').textContent='ایمیل یا رمز اشتباه است';else start()}
 $('pw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
-function start(){$('lg').hidden=true;$('app').hidden=false;reqs();loadP();notif();loadSet();loadH()}
+function start(){$('lg').hidden=true;$('app').hidden=false;reqs();loadP();notif();loadSet();loadH();loadHero()}
 (async()=>{if(!sb){$('er').textContent='اطلاعات Supabase در assets/config.js وارد نشده است';return}const{data}=await sb.auth.getSession();if(data.session)start()})();
 document.addEventListener('click',e=>{if(!e.target.closest('#bw'))$('np').hidden=true});
 const toggleN=()=>{$('np').hidden=!$('np').hidden};
-function tab(n){[1,2,3,4].forEach(i=>{$('p'+i).hidden=n!=i;$('t'+i).className=n==i?'on':''})}
+function tab(n){[1,2,3,4,5].forEach(i=>{$('p'+i).hidden=n!=i;$('t'+i).className=n==i?'on':''})}
 function cf(m,fn){const o=document.createElement('div');o.className='mo';o.style.zIndex=120;o.innerHTML=`<div class="card" style="text-align:center;margin:auto;background:#0b2a63"><p>${m}</p><br><button class="btn d">بله، حذف شود</button> <button class="btn o">انصراف</button></div>`;const b=o.querySelectorAll('button');b[0].onclick=()=>{o.remove();fn()};b[1].onclick=()=>o.remove();document.body.append(o)}
 // ---- requests
 async function reqs(){const{data:r}=await sb.from('requests').select('*').order('date_j');
@@ -63,6 +64,47 @@ function toJpeg(f){return new Promise((ok,no)=>{const im=new Image(),u=URL.creat
 async function upImg(i,el){const f=el.files[0];if(!f)return;let d;try{d=await toJpeg(f)}catch(e){return alert('این فایل عکس معتبر نیست.')}
 if(await saveH(i,'image',d))drawH();else{delete H[i].image}el.value=''}
 const delImg=i=>cf('عکس این کادر حذف شود؟',async()=>{if(await saveH(i,'image',null)){H[i].image=null;drawH()}});
+// ---- homepage hero image
+let heroImage=null;
+async function loadHero(){
+ const {data,error}=await sb.from('settings').select('value').eq('key','hero_image').maybeSingle();
+ if(error){$('heroStatus').textContent='خواندن تصویر ذخیره‌شده ممکن نشد.';return}
+ heroImage=data&&typeof data.value==='string'&&data.value.startsWith('data:image/')?data.value:null;
+ $('heroPreview').src=heroImage||'assets/doctor.png';
+}
+function imageToWebp(file){
+ return new Promise((resolve,reject)=>{
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{
+   const max=1400,scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+   const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));
+   const ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
+   URL.revokeObjectURL(url);
+   const out=c.toDataURL('image/webp',.92);
+   if(!out.startsWith('data:image/webp')){reject(new Error('webp'));return}
+   resolve(out);
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('image'))};img.src=url;
+ });
+}
+async function uploadHero(el){
+ const file=el.files&&el.files[0];if(!file)return;
+ if(!file.type.startsWith('image/')){alert('لطفاً یک فایل تصویری انتخاب کنید.');el.value='';return}
+ $('heroStatus').textContent='در حال آماده‌سازی و ذخیره تصویر…';
+ try{
+  const value=await imageToWebp(file);
+  const {error}=await sb.from('settings').upsert({key:'hero_image',value});
+  if(error)throw error;
+  heroImage=value;$('heroPreview').src=value;$('heroStatus').textContent='تصویر اصلی سایت با موفقیت ذخیره شد.';
+ }catch(e){$('heroStatus').textContent='ذخیره تصویر انجام نشد. لطفاً دوباره تلاش کنید.'}
+ el.value='';
+}
+async function resetHero(){
+ if(!confirm('تصویر اصلی به تصویر پیش‌فرض سایت برگردد؟'))return;
+ const {error}=await sb.from('settings').delete().eq('key','hero_image');
+ if(error){$('heroStatus').textContent='بازنشانی انجام نشد.';return}
+ heroImage=null;$('heroPreview').src='assets/doctor.png';$('heroStatus').textContent='تصویر پیش‌فرض بازیابی شد.';
+}
 // ---- notifications
 async function notif(){const now=today();
 const{data}=await sb.from('installments').select('*,patients(name,file_no)').eq('paid',false).eq('kind','اقساطی').lte('due_j',now).order('due_j');
