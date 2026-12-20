@@ -17,7 +17,9 @@
 <div id="p3" hidden><div class="card"><h3>روزهای هفته‌ای که نوبت نداریم</h3><p class="sub">روی روز بزنید تا قرمز (بدون نوبت) شود؛ دوباره بزنید تا عادی شود.</p><div class="wk" id="wk"></div></div>
 <div class="card adc" style="margin-top:16px"><h3>تاریخ‌های خاص</h3><p class="sub">روی هر تاریخ بزنید تا قرمز شود. در سایت، روزهای قرمز قابل انتخاب نیستند.</p><div id="ac"></div></div></div>
 <div id="p2" hidden>
-<div id="lv"><div class="top2">
+<div id="lv">
+<div class="card discount-search-admin"><h3>جستجوی کد تخفیف</h3><p class="sub">کد تخفیف را وارد کنید تا نام بیمار و شماره پرونده نمایش داده شود.</p><div class="row"><input id="discountSearchInput" placeholder="کد تخفیف را وارد کنید" dir="ltr" onkeydown="if(event.key==='Enter')searchDiscountCodes()"><button class="btn s" onclick="searchDiscountCodes()">جستجو</button><button class="btn s o" onclick="clearDiscountSearch()">پاک کردن</button></div><div id="discountSearchResults" aria-live="polite" class="tw" style="margin-top:12px"><p class="sub">برای جستجو، کد تخفیف را وارد کنید.</p></div></div>
+<div class="top2">
 <div class="card"><h3>جستجوی بیمار</h3><input id="sq" placeholder="بر اساس شماره تماس یا شماره پرونده" oninput="pgN=0;plist()"></div>
 <div class="card"><h3>افزودن بیمار</h3><div class="row"><input id="npn" placeholder="نام بیمار جدید"><input id="npp" placeholder="شماره تماس" inputmode="tel" dir="ltr"><input id="npf" placeholder="شماره پرونده" inputmode="numeric" dir="ltr"></div><button class="btn s" onclick="newP()">افزودن بیمار</button></div></div>
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h2>لیست پرونده‌های ثبت‌شده</h2><button class="btn o s" onclick="exportX()">⬇ خروجی Excel همه پرونده‌ها</button></div>
@@ -116,6 +118,14 @@ const stSel=x=>`<select class="st ${x.status=='خاتمه'?'z':'ok'}" onchange="
 async function setSt(id,el){el.className='st '+(el.value=='خاتمه'?'z':'ok');await sb.from('patients').update({status:el.value}).eq('id',id);P.find(x=>x.id==id).status=el.value}
 function pager(id,p,n,fn){$(id).innerHTML=`<button class="btn s o" ${p<=0?'disabled':''} onclick="${fn}(-1)">قبلی</button><span>صفحه ${fa(p+1)} از ${fa(n)}</span><button class="btn s o" ${p>=n-1?'disabled':''} onclick="${fn}(1)">بعدی</button>`}
 const goP=d=>{pgN+=d;plist()},goV=d=>{vpg+=d;showF()};
+function searchDiscountCodes(){
+ const code=$('discountSearchInput').value.trim().toLocaleLowerCase();
+ const out=$('discountSearchResults');
+ if(!code){out.innerHTML='<p class="sub">ابتدا کد تخفیف را وارد کنید.</p>';return}
+ const matches=P.filter(p=>String(p.discount_code||'').trim().toLocaleLowerCase().includes(code));
+ out.innerHTML=matches.length?`<table class="rt"><thead><tr><th>نام و نام خانوادگی</th><th>شماره پرونده</th></tr></thead><tbody>${matches.map(p=>`<tr><td>${esc(p.name||'—')}</td><td>${fa(p.file_no)}</td></tr>`).join('')}</tbody></table><p class="sub">تعداد نتایج: ${fa(matches.length)}</p>`:'<p class="sub">بیماری با این کد تخفیف پیدا نشد.</p>';
+}
+function clearDiscountSearch(){$('discountSearchInput').value='';$('discountSearchResults').innerHTML='<p class="sub">برای جستجو، کد تخفیف را وارد کنید.</p>'}
 function plist(){const q=dg($('sq').value.trim()),F=P.filter(x=>!q||dg(x.phone||'').includes(q)||String(x.file_no).includes(q)||x.name.includes(q));
 const n=Math.max(1,Math.ceil(F.length/PER));pgN=Math.max(0,Math.min(pgN,n-1));const s=F.slice(pgN*PER,pgN*PER+PER);
 $('pl').innerHTML=`<table class="rt"><thead><tr><th>ردیف</th><th>نام بیمار</th><th>شماره پرونده</th><th>شماره تماس</th><th>مشاهده پرونده</th><th>وضعیت</th><th>پرداخت‌ها</th></tr></thead><tbody>${s.map((x,i)=>`<tr><td><span class="rn">${fa(pgN*PER+i+1)}</span></td><td>${esc(x.name)}</td><td>${fa(x.file_no)}</td><td>${fa(esc(x.phone))}</td><td><button class="btn s" onclick="openF(${x.id})">مشاهده پرونده</button></td><td>${stSel(x)}</td><td><button class="btn s o" onclick="openPay(${x.id})">پرداخت‌ها</button></td></tr>`).join('')||'<tr><td colspan="7">پرونده‌ای ثبت نشده است.</td></tr>'}</tbody></table>`;pager('pg',pgN,n,'goP')}
