@@ -146,6 +146,7 @@ $('fv').innerHTML=`<button class="btn s o" onclick="backL()">بازگشت به �
 <div class="nx"><h3>نوبت مراجعه بعدی</h3><div class="row"><div id="ndp"></div><input id="nt2" type="time" dir="ltr"></div>
 <button class="btn s" onclick="saveNx()">ذخیره نوبت</button> <button class="btn s o" onclick="clrNx()">پاک کردن نوبت</button>
 <p style="margin-top:8px;color:var(--mut)">ثبت‌شده: ${p.next_date?fa(p.next_date)+' ساعت '+fa(p.next_time||''):'—'}</p></div>
+<div class="card discount-admin"><h3>کد تخفیف</h3><p class="sub">کد اختصاصی این بیمار را وارد و ذخیره کنید تا در پرونده بیمار نمایش داده شود.</p><div class="row"><input id="patientDiscountCode" maxlength="60" placeholder="مثلاً ABDI20" value="${esc(p.discount_code||'')}" dir="ltr"><button class="btn s" onclick="saveDiscountCode()">ذخیره کد تخفیف</button><button class="btn s o" onclick="clearDiscountCode()">حذف کد</button></div><p id="discountStatus" class="sub" role="status"></p></div>
 <br><button class="btn s d" onclick="delP()">حذف کل پرونده</button>`;
 loadDentalImages();pager('vp',vpg,n,'goV');window.gn=jpicker($('ndp'));if(p.next_date){gn.set(p.next_date);$('nt2').value=p.next_time||''}}
 let dentalRows={};
@@ -185,6 +186,14 @@ async function deleteDentalImage(slot){
  await sb.storage.from('patient-dental-images').remove([row.storage_path]);await loadDentalImages();
  $('dentalAdminStatus').textContent='تصویر حذف شد.';
 }
+async function saveDiscountCode(){
+ const code=$('patientDiscountCode').value.trim();
+ const {error}=await sb.from('patients').update({discount_code:code||null}).eq('id',cur);
+ if(error){$('discountStatus').textContent='ذخیره کد انجام نشد.';return}
+ P.find(x=>x.id==cur).discount_code=code||null;
+ $('discountStatus').textContent=code?'کد تخفیف ذخیره شد.':'کد تخفیف پاک شد.';
+}
+async function clearDiscountCode(){$('patientDiscountCode').value='';await saveDiscountCode()}
 async function savP(k,v,el){if(k=='file_no'&&(!v||P.some(x=>x.file_no==v&&x.id!=cur))){alert('شماره پرونده نامعتبر یا تکراری است.');return showF()}
 await sb.from('patients').update({[k]:v}).eq('id',cur);P.find(x=>x.id==cur)[k]=v}
 async function sv(id,f,el){let v=el.value;if(f=='date_j'){const d=nj(v);v=d||dg(v).trim()||null;if(d)el.value=fa(d)}await sb.from('visits').update({[f]:v}).eq('id',id)}
