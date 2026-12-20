@@ -136,6 +136,10 @@ $('fv').innerHTML=`<button class="btn s o" onclick="backL()">بازگشت به �
 <div><label>شماره پرونده</label><input dir="ltr" value="${fa(p.file_no)}" onchange="savP('file_no',en(this.value),this)"></div>
 <div><label>وضعیت</label><br>${stSel(p)}</div></div>
 <label>سابقه پزشکی</label><textarea rows="2" onchange="savP('notes',this.value)">${esc(p.notes)}</textarea><br><br><button class="btn s o" onclick="openPay(${p.id})">پرداخت‌ها</button></div>
+<section class="dental-admin card"><h3>فرم دندان‌ها</h3><div class="dental-admin-grid">
+<div class="dental-admin-item"><b>قبل از ارتودنسی</b><div class="dental-admin-preview" id="dentalBeforePreview">تصویری بارگذاری نشده است</div><label class="btn s">بارگذاری تصویر<input type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="uploadDentalImage('before',this)"></label><button class="btn s o" type="button" onclick="deleteDentalImage('before')">حذف تصویر</button></div>
+<div class="dental-admin-item"><b>بعد از ارتودنسی</b><div class="dental-admin-preview" id="dentalAfterPreview">تصویری بارگذاری نشده است</div><label class="btn s">بارگذاری تصویر<input type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="uploadDentalImage('after',this)"></label><button class="btn s o" type="button" onclick="deleteDentalImage('after')">حذف تصویر</button></div>
+</div><p id="dentalAdminStatus" class="sub" role="status">تصاویر فقط در پرونده همین بیمار ذخیره می‌شوند.</p></section>
 <h3 style="margin:18px 0 0;color:var(--n)">مراجعات و اقدامات</h3>
 <div class="tw"><table class="rt"><thead><tr><th>ردیف</th><th>تاریخ مراجعه</th><th>شرح اقدام</th><th></th></tr></thead><tbody>${s.map((x,i)=>`<tr><td><span class="rn">${fa(vpg*PER+i+1)}</span></td><td><input class="ci" dir="ltr" value="${fa(esc(x.date_j))}" onchange="sv(${x.id},'date_j',this)"></td><td><input class="ci" style="min-width:220px" value="${esc(x.descr)}" placeholder="شرح اقدام" onchange="sv(${x.id},'descr',this)"></td><td><button class="btn s d" onclick="delRow(${x.id})">حذف</button></td></tr>`).join('')||'<tr><td colspan="4">هنوز مراجعه‌ای ثبت نشده است.</td></tr>'}</tbody></table></div>
 <button class="btn s" onclick="addRow()">+ ردیف جدید</button><div class="pgn" id="vp"></div>
@@ -143,7 +147,44 @@ $('fv').innerHTML=`<button class="btn s o" onclick="backL()">بازگشت به �
 <button class="btn s" onclick="saveNx()">ذخیره نوبت</button> <button class="btn s o" onclick="clrNx()">پاک کردن نوبت</button>
 <p style="margin-top:8px;color:var(--mut)">ثبت‌شده: ${p.next_date?fa(p.next_date)+' ساعت '+fa(p.next_time||''):'—'}</p></div>
 <br><button class="btn s d" onclick="delP()">حذف کل پرونده</button>`;
-pager('vp',vpg,n,'goV');window.gn=jpicker($('ndp'));if(p.next_date){gn.set(p.next_date);$('nt2').value=p.next_time||''}}
+loadDentalImages();pager('vp',vpg,n,'goV');window.gn=jpicker($('ndp'));if(p.next_date){gn.set(p.next_date);$('nt2').value=p.next_time||''}}
+let dentalRows={};
+async function loadDentalImages(){
+ const box=$('dentalAdminStatus'); if(box)box.textContent='در حال بارگذاری تصاویر…';
+ const {data,error}=await sb.from('patient_dental_images').select('*').eq('patient_id',cur);
+ if(error){if(box)box.textContent='خواندن تصاویر انجام نشد.';return}
+ dentalRows={};(data||[]).forEach(x=>dentalRows[x.slot]=x);
+ for(const slot of ['before','after']){
+  const target=$(slot==='before'?'dentalBeforePreview':'dentalAfterPreview'),row=dentalRows[slot];
+  if(!target)continue;
+  if(!row){target.textContent='تصویری بارگذاری نشده است';continue}
+  const {data:signed}=await sb.storage.from('patient-dental-images').createSignedUrl(row.storage_path,3600);
+  target.innerHTML=signed?.signedUrl?'<img alt="" src="'+signed.signedUrl+'">':'تصویر در دسترس نیست';
+ }
+ if(box)box.textContent='تصاویر این پرونده از فضای خصوصی Supabase خوانده می‌شوند.';
+}
+async function uploadDentalImage(slot,el){
+ const file=el.files&&el.files[0];if(!file)return;
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)){alert('فقط تصویر JPG، PNG یا WebP مجاز است.');el.value='';return}
+ const status=$('dentalAdminStatus');status.textContent='در حال بارگذاری تصویر…';
+ const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+ const path=cur+'/'+slot+'.'+ext;
+ const old=dentalRows[slot]?.storage_path;
+ const {error:upErr}=await sb.storage.from('patient-dental-images').upload(path,file,{upsert:true,contentType:file.type,cacheControl:'3600'});
+ if(upErr){status.textContent='بارگذاری انجام نشد: '+upErr.message;el.value='';return}
+ const {error:dbErr}=await sb.from('patient_dental_images').upsert({patient_id:cur,slot,storage_path:path},{onConflict:'patient_id,slot'});
+ if(dbErr){status.textContent='ثبت مشخصات تصویر انجام نشد: '+dbErr.message;el.value='';return}
+ if(old&&old!==path)await sb.storage.from('patient-dental-images').remove([old]);
+ await loadDentalImages();status.textContent='تصویر با موفقیت در پرونده بیمار ذخیره شد.';el.value='';
+}
+async function deleteDentalImage(slot){
+ const row=dentalRows[slot];if(!row)return;
+ if(!confirm('تصویر این بخش حذف شود؟'))return;
+ const {error}=await sb.from('patient_dental_images').delete().eq('patient_id',cur).eq('slot',slot);
+ if(error){$('dentalAdminStatus').textContent='حذف تصویر انجام نشد.';return}
+ await sb.storage.from('patient-dental-images').remove([row.storage_path]);await loadDentalImages();
+ $('dentalAdminStatus').textContent='تصویر حذف شد.';
+}
 async function savP(k,v,el){if(k=='file_no'&&(!v||P.some(x=>x.file_no==v&&x.id!=cur))){alert('شماره پرونده نامعتبر یا تکراری است.');return showF()}
 await sb.from('patients').update({[k]:v}).eq('id',cur);P.find(x=>x.id==cur)[k]=v}
 async function sv(id,f,el){let v=el.value;if(f=='date_j'){const d=nj(v);v=d||dg(v).trim()||null;if(d)el.value=fa(d)}await sb.from('visits').update({[f]:v}).eq('id',id)}
