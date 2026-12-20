@@ -194,3 +194,11 @@ td{padding:10px;border-top:1px solid #ffffff22}
 .dental-lightbox img{max-width:96vw;max-height:88vh;object-fit:contain;border-radius:12px}
 .dental-lightbox button{position:absolute;top:16px;left:16px}
 @media(max-width:420px){.dental-admin-grid,.dental-patient-grid{gap:8px}.dental-admin{padding:10px}.dental-patient-section{padding:10px}}
+
+/* Patient-specific discount code */
+.discount-admin{margin:18px 0;padding:16px}
+.discount-admin h3,.discount-patient h3{color:var(--n);margin:0 0 8px}
+.discount-admin .row{align-items:center}
+.discount-admin input{flex:1;min-width:150px}
+.discount-patient{margin:18px 0 22px;padding:16px;border:1px solid var(--ln);border-radius:18px;background:linear-gradient(160deg,#ffffff24,#ffffff0c);text-align:center}
+.discount-code{display:inline-block;max-width:100%;margin-top:8px;padding:12px 22px;border:1px solid var(--ln);border-radius:12px;background:linear-gradient(145deg,#ffffff25,#ffffff0b);color:var(--n);font-size:clamp(18px,4vw,25px);font-weight:800;overflow-wrap:anywhere;letter-spacing:1px}
