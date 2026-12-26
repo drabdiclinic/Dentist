@@ -790,3 +790,26 @@ body:has(> header) .rv{will-change:transform,opacity}
  .testimonial-admin-item{padding:12px}
  .testimonial-admin-actions .btn{flex:1 1 100%;min-height:42px}
 }
+
+/* Public patient testimonial submission */
+#testimonials .testimonial-empty{grid-column:1/-1;text-align:center;padding:18px;color:var(--mut)}
+#testimonials .testimonial-submit{margin:26px 0 8px;padding:24px;border:1px solid var(--ln);border-radius:20px;background:var(--gl)}
+#testimonials .testimonial-submit h3{margin:0 0 8px;color:var(--n)}
+#testimonials .testimonial-submit>p{color:var(--mut);margin:0 0 16px}
+#testimonials .testimonial-submit-grid{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+#testimonials .testimonial-submit-grid label{display:flex;flex-direction:column;gap:7px;color:var(--n);font-weight:600}
+#testimonials .testimonial-submit-grid input,
+#testimonials .testimonial-submit-grid select,
+#testimonials .testimonial-submit-grid textarea{width:100%;min-width:0;padding:12px 13px;border:1px solid var(--ln);border-radius:12px;background:#fff;color:var(--n);font:inherit}
+#testimonials .testimonial-submit-grid textarea{resize:vertical;line-height:1.9}
+#testimonials .testimonial-submit-grid .testimonial-message{grid-column:1/-1}
+#testimonials .testimonial-submit .btn{margin-top:14px;min-height:46px}
+#testimonials .testimonial-submit .btn:disabled{opacity:.6;cursor:wait}
+#testimonials .testimonial-submit-status{min-height:1.7em;margin:10px 0 0;color:var(--teal,var(--n));line-height:1.8}
+#testimonials .testimonial-honeypot{position:absolute!important;inset-inline-start:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:760px){
+ #testimonials .testimonial-submit{margin-top:18px;padding:16px;border-radius:16px}
+ #testimonials .testimonial-submit-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ #testimonials .testimonial-submit-grid .testimonial-message{grid-column:1}
+ #testimonials .testimonial-submit .btn{width:100%}
+}
