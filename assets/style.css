@@ -745,3 +745,22 @@ body:has(> header) .rv{will-change:transform,opacity}
  body:has(> header) #rr .rt th,
  body:has(> header) #rr .rt td{padding:8px 3px}
 }
+
+/* Align the hero headline vertically with the portrait on mobile */
+@media(max-width:760px){
+ body:has(> header) .hero .hh{
+  align-self:stretch!important;
+  height:270px!important;min-height:270px!important;
+  display:flex!important;align-items:center!important;
+  justify-content:flex-start!important;
+ }
+ body:has(> header) .hero h1{
+  width:100%!important;max-width:100%!important;
+  margin:0!important;text-align:right;
+ }
+}
+@media(max-width:380px){
+ body:has(> header) .hero .hh{
+  height:245px!important;min-height:245px!important;
+ }
+}
