@@ -618,3 +618,5 @@ body:has(> header) .rv{will-change:transform,opacity}
  body:has(#app) .top .w{padding-inline:8px}
  body:has(#app) .top img{height:22px}
 }
+@media(max-width:760px){body:has(> header) .hero .hh{min-height:260px}}
+@media(max-width:380px){body:has(> header) .hero .hh{min-height:235px}}
