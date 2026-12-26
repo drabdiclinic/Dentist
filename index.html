@@ -27,9 +27,26 @@
 <div class="full"><label>توضیحات (اختیاری)</label><textarea name="note" rows="3"></textarea></div>
 <div class="full"><button class="btn">ثبت درخواست نوبت</button><div class="msg" id="ok" role="status"></div></div>
 </form></div></section>
-<section id="testimonials" class="alt" hidden>
-<div class="w"><h2>نظرات بیماران</h2><p class="sub">تجربه و دیدگاه مراجعان کلینیک ارتودنسی عبدی</p>
-<div id="testimonialList" class="testimonial-grid" aria-live="polite"></div></div></section>
+<section id="testimonials" class="alt">
+<div class="w">
+<h2>نظرات بیماران</h2>
+<p class="sub">تجربه و دیدگاه مراجعان کلینیک ارتودنسی عبدی</p>
+<div id="testimonialList" class="testimonial-grid" aria-live="polite"><p class="testimonial-empty">هنوز نظری منتشر نشده است؛ شما اولین نفر باشید.</p></div>
+<div class="testimonial-submit">
+<h3>تجربه‌تان را با ما به اشتراک بگذارید</h3>
+<p>نظر شما پس از بررسی مدیریت در سایت نمایش داده می‌شود.</p>
+<form id="testimonialForm">
+<div class="testimonial-submit-grid">
+<label>نام نمایشی<input id="publicTestimonialName" name="patient_name" maxlength="80" required placeholder="نامی که مایلید نمایش داده شود"></label>
+<label>امتیاز شما<select id="publicTestimonialRating" name="rating"><option value="5">۵ از ۵</option><option value="4">۴ از ۵</option><option value="3">۳ از ۵</option><option value="2">۲ از ۵</option><option value="1">۱ از ۵</option></select></label>
+<label class="testimonial-message">نظر شما<textarea id="publicTestimonialContent" name="content" rows="4" minlength="10" maxlength="1200" required placeholder="از تجربه مراجعه‌تان برای ما بنویسید..."></textarea></label>
+<label class="testimonial-honeypot" aria-hidden="true">وب‌سایت<input name="website" tabindex="-1" autocomplete="off"></label>
+</div>
+<button class="btn" id="testimonialSubmit" type="submit">ارسال نظر برای بررسی</button>
+<p id="testimonialSubmitStatus" class="testimonial-submit-status" role="status" aria-live="polite"></p>
+</form>
+</div>
+</div></section>
 <section id="contact" class="alt"><div class="w"><h2>تماس با ما</h2><p class="sub">آدرس و راه‌های ارتباطی کلینیک</p><div class="g">
 <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.200 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg></div><h3>آدرس</h3><p>زرند، خیابان چمران، نبش خیابان اقبال لاهوری، ساختمان افرا، طبقه ۱</p></div>
 <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><h3>تلفن</h3><p><a href="tel:03433435302" dir="ltr">۰۳۴-۳۳۴۳۵۳۰۲</a><br><a href="tel:09373850677" dir="ltr">۰۹۳۷۳۸۵۰۶۷۷</a></p></div>
@@ -104,15 +121,36 @@ document.getElementById('hl').innerHTML=R.map(x=>`<article class="hb"><div class
 document.getElementById('highlights').hidden=false;document.querySelectorAll('#hl .hb').forEach((el,i)=>rv([el],i%2?'l':'r'))})();
 </script>
 <script>
-(async()=>{
- if(!sb)return;
- const box=document.getElementById('testimonialList'),section=document.getElementById('testimonials');
- try{
-  const {data,error}=await sb.from('testimonials').select('id,patient_name,content,rating').eq('is_published',true).order('display_order').order('created_at',{ascending:false});
-  if(error||!data||!data.length)return;
-  box.innerHTML=data.map(x=>`<article class="testimonial-card"><div class="testimonial-stars" aria-label="امتیاز ${fa(x.rating)} از ۵">${'★'.repeat(Math.max(1,Math.min(5,Number(x.rating)||5)))}</div><p>${esc(x.content).replace(/\\n/g,'<br>')}</p><b>${esc(x.patient_name)}</b></article>`).join('');
-  section.hidden=false;
- }catch(e){console.warn('نظرات بیماران بارگذاری نشد',e)}
+(()=>{
+ const box=document.getElementById('testimonialList');
+ const form=document.getElementById('testimonialForm');
+ const status=document.getElementById('testimonialSubmitStatus');
+ const submit=document.getElementById('testimonialSubmit');
+ if(sb){
+  sb.from('testimonials').select('id,patient_name,content,rating').eq('is_published',true).order('display_order').order('created_at',{ascending:false})
+  .then(({data,error})=>{
+   if(error){console.warn('خطا در دریافت نظرات',error);return}
+   if(data&&data.length)box.innerHTML=data.map(x=>`<article class="testimonial-card"><div class="testimonial-stars" aria-label="امتیاز ${fa(x.rating)} از ۵">${'★'.repeat(Math.max(1,Math.min(5,Number(x.rating)||5)))}</div><p>${esc(x.content).replace(/\\n/g,'<br>')}</p><b>${esc(x.patient_name)}</b></article>`).join('');
+  });
+ }
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(form.elements.website.value)return;
+  const patient_name=form.elements.patient_name.value.trim();
+  const content=form.elements.content.value.trim();
+  const rating=Number(form.elements.rating.value);
+  if(patient_name.length<2||content.length<10){status.textContent='نام نمایشی و متن نظر را کامل وارد کنید.';return}
+  if(!sb){status.textContent='در حال حاضر امکان ارسال نظر وجود ندارد. لطفاً بعداً تلاش کنید.';return}
+  submit.disabled=true;status.textContent='در حال ارسال...';
+  try{
+   const {error}=await sb.from('testimonials').insert({patient_name,content,rating,is_published:false,display_order:0});
+   if(error)throw error;
+   form.reset();status.textContent='نظر شما با موفقیت ثبت شد و پس از بررسی مدیریت در سایت نمایش داده می‌شود.';
+  }catch(err){
+   console.error('ارسال نظر ناموفق بود',err);
+   status.textContent='ارسال نظر انجام نشد. لطفاً کمی بعد دوباره تلاش کنید.';
+  }finally{submit.disabled=false}
+ });
 })();
 </script>
 </body></html>
