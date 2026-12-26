@@ -664,3 +664,84 @@ body:has(> header) .rv{will-change:transform,opacity}
  body:has(> header) .hero .vis{width:41%;max-width:41%;left:2px;height:255px}
  body:has(> header) .hero .doc{height:255px;max-height:255px}
 }
+
+/* Final mobile alignment: portrait ends exactly where the appointment button begins */
+@media(max-width:760px){
+ body:has(> header) .hero .w{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,40%);
+  grid-template-areas:
+   "title image"
+   "button button"
+   "intro intro";
+  column-gap:8px;row-gap:0;
+  align-items:end;
+  padding:20px 16px 24px!important;
+ }
+ body:has(> header) .hero .w>div:first-child{display:contents!important}
+ body:has(> header) .hero .hh{
+  grid-area:title;align-self:start;min-width:0;
+  min-height:0!important;margin:0;padding:0;
+ }
+ body:has(> header) .hero h1{
+  width:100%;max-width:100%;margin:0;
+  font-size:clamp(24px,6.6vw,33px);line-height:1.6;
+ }
+ body:has(> header) .hero .vis{
+  grid-area:image;position:relative!important;
+  inset:auto!important;align-self:end;
+  width:100%!important;max-width:100%!important;
+  height:270px!important;margin:0!important;padding:0!important;
+  overflow:visible!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+ }
+ body:has(> header) .hero .doc{
+  position:absolute!important;left:50%!important;top:auto!important;
+  bottom:0!important;width:auto!important;height:100%!important;
+  max-width:none!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center bottom!important;
+  transform:translateX(-50%)!important;
+ }
+ body:has(> header) .hero .disc,
+ body:has(> header) .hero .chip,
+ body:has(> header) .hero .tooth{display:none!important}
+ body:has(> header) .hero .btn{
+  grid-area:button;position:relative!important;z-index:3;
+  display:flex!important;width:100%!important;min-height:54px;
+  margin:0!important;align-self:start;
+ }
+ body:has(> header) .hero p{
+  grid-area:intro;position:relative!important;z-index:2;
+  width:100%!important;max-width:none!important;
+  margin:12px 0 0!important;padding:0;
+  font-size:14px;line-height:1.9;text-align:right;
+ }
+ /* Patient history table: fit the phone width; wrap long Persian headings */
+ body:has(> header) #rr .tw{width:100%;max-width:100%;overflow-x:hidden}
+ body:has(> header) #rr table.rt{
+  width:100%;min-width:0!important;max-width:100%;
+  table-layout:fixed;border-collapse:collapse;font-size:11px;
+ }
+ body:has(> header) #rr .rt th,
+ body:has(> header) #rr .rt td{
+  padding:9px 4px;white-space:normal;
+  overflow-wrap:anywhere;word-break:normal;
+  line-height:1.7;text-align:center;
+ }
+ body:has(> header) #rr .rt th:nth-child(1),
+ body:has(> header) #rr .rt td:nth-child(1){width:13%}
+ body:has(> header) #rr .rt th:nth-child(2),
+ body:has(> header) #rr .rt td:nth-child(2){width:31%}
+ body:has(> header) #rr .rt th:nth-child(3),
+ body:has(> header) #rr .rt td:nth-child(3){width:56%}
+}
+@media(max-width:380px){
+ body:has(> header) .hero .w{
+  grid-template-columns:minmax(0,1fr) minmax(0,39%);
+  column-gap:6px;padding-inline:12px!important;
+ }
+ body:has(> header) .hero .vis{height:245px!important}
+ body:has(> header) #rr .rt{font-size:10px}
+ body:has(> header) #rr .rt th,
+ body:has(> header) #rr .rt td{padding:8px 3px}
+}
