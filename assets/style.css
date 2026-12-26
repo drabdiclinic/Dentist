@@ -531,3 +531,20 @@ body:has(> header) .rv{will-change:transform,opacity}
  body:has(> header) .hero .vis{width:37%;max-width:37%;left:2px;height:210px}
  body:has(> header) .hero .doc{height:210px;max-height:210px}
 }
+
+
+/* Hero portrait: larger and visually outside the frame on mobile */
+@media(max-width:760px){
+ body:has(> header) .hero .vis{
+  width:40%;max-width:40%;height:280px;overflow:visible;
+ }
+ body:has(> header) .hero .doc{
+  height:280px;max-height:280px;max-width:none;width:auto;
+  object-fit:contain;object-position:center top;
+  left:50%;transform:translateX(-50%);
+ }
+}
+@media(max-width:380px){
+ body:has(> header) .hero .vis{width:41%;max-width:41%;height:255px}
+ body:has(> header) .hero .doc{height:255px;max-height:255px}
+}
