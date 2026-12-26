@@ -764,3 +764,29 @@ body:has(> header) .rv{will-change:transform,opacity}
   height:245px!important;min-height:245px!important;
  }
 }
+
+/* Patient testimonials */
+#testimonials .testimonial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+#testimonials .testimonial-card{padding:22px;border:1px solid var(--ln);border-radius:18px;background:var(--gl);box-shadow:0 8px 26px #17394b0a}
+#testimonials .testimonial-card p{line-height:2;color:var(--mut);margin:10px 0 16px;white-space:normal;overflow-wrap:anywhere}
+#testimonials .testimonial-card b{color:var(--n)}
+#testimonials .testimonial-stars{color:#d39b35;letter-spacing:3px;font-size:18px;direction:ltr;text-align:right}
+.testimonial-admin-form{margin:12px 0 18px}
+.testimonial-form-grid{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:14px 0}
+.testimonial-form-grid .full{grid-column:1/-1}
+.testimonial-admin-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.testimonial-admin-item{min-width:0}
+.testimonial-admin-item>label{display:block;margin:10px 0 4px;color:var(--mut);font-size:13px}
+.testimonial-admin-item textarea{width:100%;min-height:90px;resize:vertical}
+.testimonial-admin-head,.testimonial-admin-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.testimonial-admin-head{justify-content:space-between}
+.testimonial-admin-actions{margin-top:12px}
+@media(max-width:760px){
+ #testimonials .testimonial-grid{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
+ #testimonials .testimonial-card{padding:16px;border-radius:15px}
+ #testimonials .testimonial-card p{font-size:13px;line-height:1.9}
+ .testimonial-form-grid,.testimonial-admin-list{grid-template-columns:minmax(0,1fr);gap:10px}
+ .testimonial-form-grid .full{grid-column:1}
+ .testimonial-admin-item{padding:12px}
+ .testimonial-admin-actions .btn{flex:1 1 100%;min-height:42px}
+}
