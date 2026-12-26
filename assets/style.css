@@ -548,3 +548,75 @@ body:has(> header) .rv{will-change:transform,opacity}
  body:has(> header) .hero .vis{width:41%;max-width:41%;height:255px}
  body:has(> header) .hero .doc{height:255px;max-height:255px}
 }
+
+@media(max-width:760px){
+ body:has(> header) .mo{width:100%;max-width:100vw;min-width:0;padding:8px;overflow-x:hidden;box-sizing:border-box}
+ body:has(> header) .mo>.mb{width:100%;min-width:0;max-width:100%;margin:0 auto;padding:18px 12px;overflow-x:hidden;box-sizing:border-box}
+ body:has(> header) #rr,body:has(> header) #rl,body:has(> header) .dental-patient-section,body:has(> header) .dental-patient-grid,body:has(> header) .dental-patient-card,body:has(> header) .sum,body:has(> header) .sum>.card{min-width:0;max-width:100%}
+ body:has(> header) .dental-patient-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body:has(> header) .dental-patient-image{width:100%;min-width:0;min-height:90px;aspect-ratio:4/3;overflow:hidden;overflow-wrap:anywhere}
+ body:has(> header) .dental-patient-image img{width:100%;height:100%;object-fit:cover}
+ body:has(> header) .tw{width:100%;min-width:0;max-width:100%;overflow-x:auto}
+ body:has(> header) .sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:has(> header) .sum>.card{padding:10px 6px;overflow-wrap:anywhere}
+ body:has(> header) .hero .w{display:block;position:relative;padding:18px 14px 24px;min-height:0}
+ body:has(> header) .hero .w>div:first-child{display:flex;flex-direction:column;align-items:stretch;width:100%;min-height:0;padding:0!important;position:relative}
+ body:has(> header) .hero .hh{display:block;order:1;min-height:0}
+ body:has(> header) .hero h1{width:64%;max-width:64%;font-size:clamp(25px,6.6vw,34px);line-height:1.55;margin:0 0 8px;position:relative;z-index:2}
+ body:has(> header) .hero .vis{position:absolute;z-index:1;top:8px;left:2px;width:39%;max-width:39%;height:260px;margin:0;padding:0;overflow:visible;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+ body:has(> header) .hero .disc,body:has(> header) .hero .chip,body:has(> header) .hero .tooth{display:none!important}
+ body:has(> header) .hero .doc{position:absolute;top:0;bottom:auto;left:50%;height:260px;max-height:260px;max-width:none;width:auto;object-fit:contain;object-position:center top;transform:translateX(-50%);filter:drop-shadow(0 8px 12px #17394b18)}
+ body:has(> header) .hero .btn{order:2;display:block;width:100%;margin:12px 0 0!important;text-align:center;position:relative;z-index:3}
+ body:has(> header) .hero p{order:3;position:relative;z-index:3;width:100%;max-width:none;margin:10px 0 0!important;font-size:13px;line-height:1.9;text-align:right}
+ body:has(> header) .hero .w>div:first-child>.hh{order:1}
+ body:has(> header) .hero .w>div:first-child>p{order:3}
+ body:has(> header) .hero .w>div:first-child>a.btn{order:2}
+ body:has(#app){--n:#087783;--ink:#17394b;--mut:#657b85;--ln:#dce8eb;--gl:#fff;color:#17394b;background:#f3f7f8;overflow-x:hidden}
+ body:has(#app) .w{width:100%;max-width:100%;padding:0 12px;min-width:0}
+ body:has(#app) .top{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid #dce8eb;backdrop-filter:blur(12px);box-shadow:0 4px 16px #17394b0d}
+ body:has(#app) .top .w{min-height:58px;height:auto;padding:8px 12px;gap:8px}
+ body:has(#app) .top img{height:25px;padding:5px 8px;margin-left:6px}
+ body:has(#app) .top .w>div{min-width:0}
+ body:has(#app) .top .w>div:last-child{gap:8px!important;flex-wrap:wrap;justify-content:flex-end}
+ body:has(#app) .top a{font-size:12px;color:#087783;margin-left:4px!important}
+ body:has(#app) .bell{margin:0;padding:6px 9px;border-radius:10px;background:#eaf4f4;color:#087783;border-color:#d6e7e9;font-size:12px}
+ body:has(#app) .bell svg{width:17px;height:17px}
+ body:has(#app) .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0;padding:8px;border-radius:16px;background:#eaf2f4;border:1px solid #e0eaed}
+ body:has(#app) .tabs button{min-width:0;min-height:44px;padding:8px 6px;border:1px solid #dce8eb;border-radius:11px;background:#fff;color:#365765;font-size:12px;line-height:1.6}
+ body:has(#app) .tabs button.on{background:#078d99;color:#fff;border-color:#078d99;box-shadow:0 3px 0 #056d78}
+ body:has(#app) .card,body:has(#app) .login{min-width:0;padding:14px;border:1px solid #e0e9ec;border-radius:16px;background:#fff;color:#365765;box-shadow:0 5px 18px #17394b08;backdrop-filter:none}
+ body:has(#app) h2,body:has(#app) h3{color:#087783}
+ body:has(#app) .sub{color:#748791;font-size:12px;line-height:1.8}
+ body:has(#app) input,body:has(#app) select,body:has(#app) textarea{min-width:0;max-width:100%;min-height:44px;color:#17394b;background:#fbfdfd;border:1px solid #d8e5e9;border-radius:10px;font-size:16px}
+ body:has(#app) .btn{min-height:40px;padding:8px 12px;border-radius:10px;background:linear-gradient(135deg,#0b9ba4,#087783);color:#fff;box-shadow:0 3px 0 #06636c;font-size:12px}
+ body:has(#app) .btn.o{background:#fff;color:#087783;border:1px solid #b9d8dc;box-shadow:none}
+ body:has(#app) .btn.d{background:#c95f63;color:#fff;box-shadow:0 3px 0 #9e4448}
+ body:has(#app) .top2{grid-template-columns:minmax(0,1fr);gap:10px}
+ body:has(#app) .row{grid-template-columns:minmax(0,1fr);gap:8px}
+ body:has(#app) .sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body:has(#app) .sum>.card{min-width:0;padding:12px 6px}
+ body:has(#app) .pl{grid-template-columns:minmax(0,1fr);gap:10px}
+ body:has(#app) .li{max-height:260px}
+ body:has(#app) .tw{width:100%;max-width:100%;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ body:has(#app) table,body:has(#app) .rt{min-width:620px;font-size:12px}
+ body:has(#app) .pgn{gap:10px;flex-wrap:wrap;font-size:12px}
+ body:has(#app) .dental-admin-grid,body:has(#app) .dental-patient-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body:has(#app) .dental-admin-item,body:has(#app) .dental-patient-card{min-width:0}
+ body:has(#app) .dental-admin-preview,body:has(#app) .dental-patient-image{width:100%;min-width:0;aspect-ratio:4/3}
+ body:has(#app) .hero-image-admin,body:has(#app) .discount-admin,body:has(#app) .discount-search-admin{padding:12px}
+ body:has(#app) .hero-image-preview{width:100%;height:220px}
+ body:has(#app) .np{position:fixed;top:62px;left:8px;right:8px;width:auto;max-width:none}
+ body:has(#app) .mo{padding:8px;overflow-x:hidden}
+ body:has(#app) .mb{width:100%;max-width:100%;min-width:0;padding:16px 12px}
+}
+@media(max-width:380px){
+ body:has(> header) .hero h1{width:62%;max-width:62%;font-size:24px}
+ body:has(> header) .hero .vis{width:38%;max-width:38%;height:235px}
+ body:has(> header) .hero .doc{height:235px;max-height:235px}
+ body:has(#app) .tabs{gap:6px;padding:6px}
+ body:has(#app) .tabs button{font-size:11px;padding:7px 4px}
+ body:has(#app) .top .w{padding-inline:8px}
+ body:has(#app) .top img{height:22px}
+}
+@media(max-width:760px){body:has(> header) .hero .hh{min-height:260px}}
+@media(max-width:380px){body:has(> header) .hero .hh{min-height:235px}}
