@@ -10,9 +10,23 @@
 <div style="display:flex;align-items:center"><div id="bw" style="position:relative"><button class="bell" onclick="toggleN()" aria-label="اعلان‌ها"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>اعلان‌ها<b id="bc" hidden>۰</b></button>
 <div class="np" id="np" hidden><h4>اعلان‌ها (اقساط سررسیدشده)</h4><div id="nl"></div></div></div>
 <a href="index.html" style="margin-left:16px">مشاهده سایت</a><a href="#" onclick="sb.auth.signOut().then(()=>location.reload())">خروج</a></div></div></div>
-<div class="w"><div class="tabs"><button id="t1" class="on" onclick="tab(1)">درخواست‌های نوبت</button><button id="t2" onclick="tab(2)">پرونده بیماران</button><button id="t3" onclick="tab(3)">تقویم نوبت‌دهی</button><button id="t4" onclick="tab(4)">کادرهای صفحه اصلی</button><button id="t5" onclick="tab(5)">تصویر اول سایت</button></div>
+<div class="w"><div class="tabs"><button id="t1" class="on" onclick="tab(1)">درخواست‌های نوبت</button><button id="t2" onclick="tab(2)">پرونده بیماران</button><button id="t3" onclick="tab(3)">تقویم نوبت‌دهی</button><button id="t4" onclick="tab(4)">کادرهای صفحه اصلی</button><button id="t5" onclick="tab(5)">تصویر اول سایت</button><button id="t6" onclick="tab(6)">نظرات بیماران</button></div>
 <div id="p1" class="tw"></div>
 <div id="p4" hidden><p class="sub">پنج کادر بالای بخش خدمات در سایت. عکس به نسبت ۴ به ۳ بریده و فشرده می‌شود. متن و عنوان با تغییر، خودکار ذخیره می‌شود.</p><div class="hg" id="hg"></div></div>
+<div id="p6" hidden>
+<div class="card testimonial-admin-form">
+<h2>مدیریت نظرات بیماران</h2>
+<p class="sub">نظر جدید را ثبت کن؛ تا زمانی که منتشر نشده باشد در سایت نمایش داده نمی‌شود.</p>
+<div class="testimonial-form-grid">
+<div><label for="testimonialName">نام نمایشی بیمار</label><input id="testimonialName" maxlength="80" placeholder="مثلاً مراجع کلینیک"></div>
+<div><label for="testimonialRating">امتیاز</label><select id="testimonialRating"><option value="5">۵ از ۵</option><option value="4">۴ از ۵</option><option value="3">۳ از ۵</option><option value="2">۲ از ۵</option><option value="1">۱ از ۵</option></select></div>
+<div class="full"><label for="testimonialContent">متن نظر</label><textarea id="testimonialContent" rows="4" maxlength="1200" placeholder="متن نظر بیمار..."></textarea></div>
+</div>
+<button class="btn s" type="button" onclick="addTestimonial()">ثبت نظر</button>
+<p id="testimonialStatus" class="sub" role="status"></p>
+</div>
+<div id="testimonialAdminList" class="testimonial-admin-list"></div>
+</div>
 <div id="p5" hidden><div class="card hero-image-admin"><h2>تصویر اصلی صفحه اول</h2><p class="sub">تصویری که در بخش ابتدایی سایت کنار متن معرفی پزشک نمایش داده می‌شود. فایل PNG شفاف هم پشتیبانی می‌شود.</p><div class="hero-image-preview"><img id="heroPreview" src="assets/doctor.png" alt="پیش‌نمایش تصویر اصلی"></div><div class="row"><label class="btn s">انتخاب تصویر جدید<input id="heroFile" type="file" accept="image/*" hidden onchange="uploadHero(this)"></label><button class="btn s o" type="button" onclick="resetHero()">بازگشت به تصویر پیش‌فرض</button></div><p id="heroStatus" role="status" class="sub" style="margin:8px 0 0"></p></div></div>
 <div id="p3" hidden><div class="card"><h3>روزهای هفته‌ای که نوبت نداریم</h3><p class="sub">روی روز بزنید تا قرمز (بدون نوبت) شود؛ دوباره بزنید تا عادی شود.</p><div class="wk" id="wk"></div></div>
 <div class="card adc" style="margin-top:16px"><h3>تاریخ‌های خاص</h3><p class="sub">روی هر تاریخ بزنید تا قرمز شود. در سایت، روزهای قرمز قابل انتخاب نیستند.</p><div id="ac"></div></div></div>
@@ -36,11 +50,11 @@ const today=()=>{const t=jtoday();return jstr(t.y,t.m,t.d)};
 const nj=s=>{const a=dg(s).split(/\D+/).filter(Boolean).map(Number);return a.length>=3?jstr(a[0],a[1],a[2]):null};
 async function login(){if(!sb)return;const{error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});if(error)$('er').textContent='ایمیل یا رمز اشتباه است';else start()}
 $('pw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
-function start(){$('lg').hidden=true;$('app').hidden=false;reqs();loadP();notif();loadSet();loadH();loadHero()}
+function start(){$('lg').hidden=true;$('app').hidden=false;reqs();loadP();notif();loadSet();loadH();loadHero();loadTestimonials()}
 (async()=>{if(!sb){$('er').textContent='اطلاعات Supabase در assets/config.js وارد نشده است';return}const{data}=await sb.auth.getSession();if(data.session)start()})();
 document.addEventListener('click',e=>{if(!e.target.closest('#bw'))$('np').hidden=true});
 const toggleN=()=>{$('np').hidden=!$('np').hidden};
-function tab(n){[1,2,3,4,5].forEach(i=>{$('p'+i).hidden=n!=i;$('t'+i).className=n==i?'on':''})}
+function tab(n){[1,2,3,4,5,6].forEach(i=>{$('p'+i).hidden=n!=i;$('t'+i).className=n==i?'on':''})}
 function cf(m,fn){const o=document.createElement('div');o.className='mo';o.style.zIndex=120;o.innerHTML=`<div class="card" style="text-align:center;margin:auto;background:#0b2a63"><p>${m}</p><br><button class="btn d">بله، حذف شود</button> <button class="btn o">انصراف</button></div>`;const b=o.querySelectorAll('button');b[0].onclick=()=>{o.remove();fn()};b[1].onclick=()=>o.remove();document.body.append(o)}
 // ---- requests
 async function reqs(){const{data:r}=await sb.from('requests').select('*').order('date_j');
@@ -241,4 +255,46 @@ if(!m.length)A.push({...b,'ردیف':'','تاریخ مراجعه':'','شرح ا�
 const c1=['شماره پرونده','نام','تلفن','وضعیت','ردیف','تاریخ مراجعه','شرح اقدام','نوبت بعدی'],c2=['شماره پرونده','نام','نوع','قسط','تاریخ','مبلغ','تاریخ پرداخت','وضعیت پرداخت','توضیحات'];
 if(typeof XLSX!=='undefined'){const wb=XLSX.utils.book_new();[[A,c1,'پرونده‌ها'],[B,c2,'پرداخت‌ها']].forEach(([r,c,n])=>{const ws=XLSX.utils.json_to_sheet(r,{header:c});ws['!cols']=c.map(()=>({wch:18}));XLSX.utils.book_append_sheet(wb,ws,n)});wb.Workbook={Views:[{RTL:true}]};XLSX.writeFile(wb,'patients-files.xlsx')}
 else{const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"',dl=(r,c,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[c.map(q).join(',')].concat(r.map(x=>c.map(k=>q(x[k])).join(','))).join('\n')],{type:'text/csv'}));a.download=n;a.click()};dl(A,c1,'files.csv');dl(B,c2,'payments.csv')}}
+
+// ---- patient testimonials
+async function loadTestimonials(){
+ const box=$('testimonialAdminList');
+ const {data,error}=await sb.from('testimonials').select('*').order('display_order').order('created_at',{ascending:false});
+ if(error){box.innerHTML='<p class="sub">بارگذاری نظرات انجام نشد. دسترسی جدول را بررسی کنید.</p>';return}
+ box.innerHTML=(data||[]).map(x=>`<article class="card testimonial-admin-item" id="testimonial-${x.id}">
+ <div class="testimonial-admin-head"><b>نظر شماره ${fa(x.id)}</b><span class="tag ${x.is_published?'ok':'no'}">${x.is_published?'منتشرشده':'پیش‌نویس'}</span></div>
+ <label>نام نمایشی</label><input id="testimonial-name-${x.id}" maxlength="80" value="${esc(x.patient_name)}">
+ <label>امتیاز</label><select id="testimonial-rating-${x.id}">${[5,4,3,2,1].map(n=>`<option value="${n}" ${Number(x.rating)===n?'selected':''}>${fa(n)} از ۵</option>`).join('')}</select>
+ <label>متن نظر</label><textarea id="testimonial-content-${x.id}" rows="4" maxlength="1200">${esc(x.content)}</textarea>
+ <label>ترتیب نمایش (عدد کمتر، بالاتر)</label><input id="testimonial-order-${x.id}" type="number" value="${Number(x.display_order)||0}">
+ <div class="testimonial-admin-actions"><button class="btn s" onclick="saveTestimonial(${x.id})">ذخیره ویرایش</button><button class="btn s o" onclick="toggleTestimonial(${x.id},${!x.is_published})">${x.is_published?'برداشتن از سایت':'انتشار در سایت'}</button><button class="btn s d" onclick="deleteTestimonial(${x.id})">حذف</button></div>
+ <small id="testimonial-msg-${x.id}" class="sub"></small></article>`).join('')||'<div class="card"><p class="sub">هنوز نظری ثبت نشده است.</p></div>';
+}
+async function addTestimonial(){
+ const patient_name=$('testimonialName').value.trim(),content=$('testimonialContent').value.trim(),rating=Number($('testimonialRating').value);
+ const status=$('testimonialStatus');
+ if(!patient_name||!content){status.textContent='نام نمایشی و متن نظر را وارد کن.';return}
+ const {error}=await sb.from('testimonials').insert({patient_name,content,rating,is_published:false,display_order:0});
+ if(error){status.textContent='ثبت نظر انجام نشد: '+error.message;return}
+ $('testimonialName').value='';$('testimonialContent').value='';$('testimonialRating').value='5';
+ status.textContent='نظر ثبت شد؛ برای نمایش در سایت، آن را منتشر کن.';await loadTestimonials();
+}
+async function saveTestimonial(id){
+ const patient_name=$('testimonial-name-'+id).value.trim(),content=$('testimonial-content-'+id).value.trim();
+ const rating=Number($('testimonial-rating-'+id).value),display_order=Number($('testimonial-order-'+id).value)||0;
+ const msg=$('testimonial-msg-'+id);
+ if(!patient_name||!content){msg.textContent='نام و متن نظر نمی‌توانند خالی باشند.';return}
+ const {error}=await sb.from('testimonials').update({patient_name,content,rating,display_order}).eq('id',id);
+ msg.textContent=error?'ذخیره انجام نشد: '+error.message:'تغییرات ذخیره شد.';
+}
+async function toggleTestimonial(id,is_published){
+ const {error}=await sb.from('testimonials').update({is_published}).eq('id',id);
+ if(error){alert('تغییر وضعیت انجام نشد: '+error.message);return}
+ await loadTestimonials();
+}
+const deleteTestimonial=id=>cf('این نظر برای همیشه حذف شود؟',async()=>{
+ const {error}=await sb.from('testimonials').delete().eq('id',id);
+ if(error){alert('حذف نظر انجام نشد: '+error.message);return}
+ await loadTestimonials();
+});
 </script></body></html>
