@@ -389,3 +389,105 @@ body:has(> header) .rv{will-change:transform,opacity}
 @media(hover:none){
  body:has(> header) .card:hover,body:has(> header) .hb:hover{transform:none}
 }
+
+
+/* Mobile-first modern teal refresh — homepage only; admin remains untouched */
+@media(max-width:760px){
+ body:has(> header){
+  --c:#0797a5;--n:#087f8c;--ink:#17394b;--mut:#5e7480;--ln:#dce8ec;--gl:#ffffff;
+  color:#17394b;background:#f5f8fa;background-image:radial-gradient(500px 260px at 90% 0%,#dff3f3 0%,transparent 72%);line-height:1.9;
+ }
+ body:has(> header) a{color:inherit}
+ body:has(> header) .w{padding-inline:16px}
+ body:has(> header) header{padding:8px 0;background:#f5f8faeF;backdrop-filter:blur(14px)}
+ body:has(> header) header .w{height:auto;min-height:58px;width:calc(100% - 20px);padding:8px 10px;display:flex;flex-wrap:nowrap;gap:8px;border-radius:16px;background:#fff;border:1px solid #e3ecef;box-shadow:0 5px 18px #18394b0d}
+ body:has(> header) header img{height:27px;padding:3px 5px;background:#fff;border-radius:8px}
+ body:has(> header) header nav{display:none}
+ body:has(> header) header .w>div{gap:6px!important}
+ body:has(> header) header .btn{font-size:11px;padding:6px 9px;min-height:34px;border-radius:10px;box-shadow:none}
+ body:has(> header) .btn{background:#078d99;color:#fff;border:0;border-radius:13px;padding:11px 20px;box-shadow:none;font-size:14px}
+ body:has(> header) .btn.o{background:#e8f4f4;color:#087783;box-shadow:inset 0 0 0 1px #cce4e5}
+ body:has(> header) .hero .w{display:flex;flex-direction:column;gap:0;padding:12px 16px 24px}
+ body:has(> header) .hero .vis{order:0;width:100%;max-width:none;height:clamp(245px,72vw,330px);margin:0 auto 16px;border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#e7f4f4,#f8fbfc);border:1px solid #e1ecef}
+ body:has(> header) .disc{inset:0;border:0;border-radius:0;background:radial-gradient(ellipse at 70% 35%,#d4eeee 0%,#eaf5f5 55%,#f8fbfc 100%);backdrop-filter:none;box-shadow:none}
+ body:has(> header) .disc:before{display:none}
+ body:has(> header) .doc{height:100%;max-height:100%;max-width:90%;width:auto;left:50%;bottom:0;object-fit:contain;filter:none;transform:translateX(-50%)}
+ body:has(> header) .tooth{display:none}
+ body:has(> header) .chip{font-size:10px;padding:5px 9px;border-radius:9px;background:#ffffffdf;color:#087783;border:1px solid #d5e8e9;box-shadow:0 3px 10px #17394b10;backdrop-filter:blur(8px)}
+ body:has(> header) .hero .w>div:first-child{order:1;width:100%;padding:0 2px!important;text-align:right}
+ body:has(> header) .hero h1{font-size:clamp(28px,7.8vw,36px);line-height:1.55;color:#17394b;text-shadow:none;margin:0 0 7px;font-weight:800}
+ body:has(> header) .hero h1 b{color:#078d99}
+ body:has(> header) .hero p{color:#5e7480;opacity:1;font-size:14px;line-height:2;margin:4px 0 16px;max-width:none}
+ body:has(> header) .hero .btn{display:flex;width:100%;min-height:48px;align-items:center;justify-content:center;font-size:15px;border-radius:13px;background:#078d99;color:#fff;box-shadow:0 5px 14px #078d9926}
+ body:has(> header) .wire{display:none}
+ body:has(> header) section{padding:30px 0}
+ body:has(> header) section .w{padding-inline:16px}
+ body:has(> header) h2{font-size:22px;line-height:1.6;color:#087783;margin-bottom:5px}
+ body:has(> header) .sub{font-size:13px;line-height:2;color:#70838d;margin-bottom:16px}
+ body:has(> header) #highlights{padding:8px 0 22px}
+ body:has(> header) .hl{display:grid;grid-template-columns:1fr;gap:10px}
+ body:has(> header) .hl .hb:last-child:nth-child(odd){grid-column:auto;width:100%;justify-self:stretch}
+ body:has(> header) .hb{display:flex;flex-direction:row;align-items:center;gap:12px;padding:10px;border:1px solid #e3ecef;border-radius:16px;background:#fff;box-shadow:0 5px 16px #17394b08;backdrop-filter:none}
+ body:has(> header) .hi{flex:0 0 108px;width:108px;aspect-ratio:1/1;border-radius:12px;background:#e8f3f4;box-shadow:none;overflow:hidden}
+ body:has(> header) .hi img{width:100%;height:100%;object-fit:cover}
+ body:has(> header) .ht{flex:1;min-width:0}
+ body:has(> header) .ht h3{font-size:14px;color:#087783;margin:0 0 3px}
+ body:has(> header) .ht p{font-size:12px;line-height:1.85;color:#657b85;margin:0}
+ body:has(> header) #about{background:#edf5f5;border-block:1px solid #e0ebed}
+ body:has(> header) #about .w>p{font-size:13px;line-height:2.1;color:#526b77}
+ body:has(> header) #booking{background:#f5f8fa}
+ body:has(> header) form.f{width:100%;max-width:none;grid-template-columns:minmax(0,1fr);gap:12px;padding:16px;border-radius:18px;background:#fff;border:1px solid #e2ecef;box-shadow:0 8px 24px #17394b08;backdrop-filter:none}
+ body:has(> header) .f .full{grid-column:1}
+ body:has(> header) .f label{display:block;margin-bottom:4px;color:#365765;font-size:13px}
+ body:has(> header) input,body:has(> header) select,body:has(> header) textarea{min-height:46px;font-size:16px;padding:10px 12px;color:#17394b;background:#fbfdfd;border:1px solid #d7e5e9;border-radius:11px}
+ body:has(> header) input::placeholder,body:has(> header) textarea::placeholder{color:#91a2aa}
+ body:has(> header) input:focus,body:has(> header) select:focus,body:has(> header) textarea:focus{outline:2px solid #7fc7cb;outline-offset:1px}
+ body:has(> header) form.f .btn{width:100%;min-height:48px}
+ body:has(> header) #jd{width:100%}
+ body:has(> header) .pop{position:relative;top:auto;left:auto;right:auto;margin-top:8px;padding:10px;background:#fff;border:1px solid #dce8ec;box-shadow:0 8px 20px #17394b10}
+ body:has(> header) .jg{gap:4px}
+ body:has(> header) .jg i{font-size:11px;color:#087783}
+ body:has(> header) .cd{min-width:0;min-height:38px;border-radius:8px;font-size:13px;background:#f2f7f8;color:#284b59;border-color:#e0eaed}
+ body:has(> header) .cd.on{background:#078d99;color:#fff}
+ body:has(> header) .cd.off{background:#fff0f0;color:#c45c5c;border-color:#f0d2d2}
+ body:has(> header) .lg{font-size:11px;line-height:1.8;color:#788b94}
+ body:has(> header) #contact{background:#edf5f5;border-top:1px solid #e0ebed}
+ body:has(> header) #contact .g{grid-template-columns:1fr;gap:10px}
+ body:has(> header) #contact .card{display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border:1px solid #e1ebee;border-radius:15px;box-shadow:none;backdrop-filter:none}
+ body:has(> header) #contact .ic{flex:0 0 42px;width:42px;height:42px;margin:0;border-radius:12px;background:#e6f3f3;color:#078d99;box-shadow:none}
+ body:has(> header) #contact .ic svg{width:22px;height:22px;filter:none}
+ body:has(> header) #contact .card h3{font-size:13px;color:#087783;margin:0}
+ body:has(> header) #contact .card p{font-size:12px;line-height:1.8;color:#607681;margin:0}
+ body:has(> header) footer{background:#17394b;color:#d9e8eb;font-size:11px;line-height:2.1;padding:20px 16px}
+ body:has(> header) .mb{width:100%;max-width:100%;margin:auto;padding:20px 14px;border-radius:18px;background:#fff;color:#17394b;border:1px solid #dce8ec;box-shadow:0 20px 50px #17394b22}
+ body:has(> header) .mb h2{color:#087783}
+ body:has(> header) .mb .sub{color:#70838d}
+ body:has(> header) .mb .x{background:#edf5f5;color:#17394b;border-color:#dce8ec}
+ body:has(> header) .mo{padding:8px;background:#17394b88;align-items:start}
+ body:has(> header) .tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ body:has(> header) .rt{min-width:460px;font-size:12px;background:#fff;border-color:#e2ecef}
+ body:has(> header) .rt th{background:#eaf4f4;color:#087783}
+ body:has(> header) .rt td{background:#fff;color:#365765;border-top:1px solid #edf2f4}
+ body:has(> header) .sum{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ body:has(> header) .sum .card{min-width:0;padding:12px;background:#fff;color:#365765;border:1px solid #e2ecef;box-shadow:none}
+ body:has(> header) .sum b{font-size:17px;color:#087783}
+ body:has(> header) .nx{padding:14px;background:#eaf4f4;border:1px solid #d4e7e9;box-shadow:none}
+ body:has(> header) .nx h3{color:#087783}
+ body:has(> header) .nx .big{font-size:17px;color:#17394b}
+ body:has(> header) .dental-patient-section{padding:10px;background:#f5f8fa}
+ body:has(> header) .dental-patient-grid{gap:8px}
+ body:has(> header) .dental-patient-card b{font-size:12px;color:#365765}
+ body:has(> header) .dental-patient-image{min-height:82px;border-radius:10px;font-size:11px}
+ body:has(> header) .discount-patient{padding:12px;background:#edf5f5;border-radius:14px}
+ body:has(> header) .discount-code{font-size:18px;padding:9px 12px;color:#087783}
+ body:has(> header) .rt{min-width:420px}
+}
+@media(max-width:380px){
+ body:has(> header) header .w{gap:5px;padding-inline:8px}
+ body:has(> header) header img{height:24px}
+ body:has(> header) header .btn{font-size:10px;padding:5px 7px}
+ body:has(> header) .hero .vis{height:245px}
+ body:has(> header) .hi{flex-basis:92px;width:92px}
+ body:has(> header) .rt{min-width:400px}
+}
+@media(hover:none){body:has(> header) .card:hover,body:has(> header) .hb:hover{transform:none}}
