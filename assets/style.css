@@ -491,3 +491,43 @@ body:has(> header) .rv{will-change:transform,opacity}
  body:has(> header) .rt{min-width:400px}
 }
 @media(hover:none){body:has(> header) .card:hover,body:has(> header) .hb:hover{transform:none}}
+
+
+/* Hero portrait beside headline on mobile — public homepage only */
+@media(max-width:760px){
+ body:has(> header) .hero .w{
+  display:block;position:relative;padding:20px 16px 26px;min-height:0;
+ }
+ body:has(> header) .hero .w>div:first-child{
+  order:initial;width:100%;min-height:0;padding:8px 0 0!important;
+  position:relative;text-align:right;
+ }
+ body:has(> header) .hero h1{
+  width:64%;max-width:64%;font-size:clamp(25px,6.8vw,33px);
+  line-height:1.62;margin:0 0 10px;
+ }
+ body:has(> header) .hero .vis{
+  position:absolute;z-index:1;top:18px;left:8px;
+  width:36%;max-width:36%;height:230px;margin:0;
+  overflow:visible;background:transparent;border:0;border-radius:0;
+ }
+ body:has(> header) .hero .disc,
+ body:has(> header) .hero .chip{display:none}
+ body:has(> header) .hero .doc{
+  position:absolute;top:0;bottom:auto;left:50%;
+  height:230px;max-height:230px;max-width:100%;width:auto;
+  object-fit:contain;object-position:center top;
+  transform:translateX(-50%);filter:drop-shadow(0 8px 12px #17394b18);
+ }
+ body:has(> header) .hero p{
+  position:relative;z-index:2;width:100%;max-width:none;
+  margin:12px 0 16px;font-size:14px;line-height:2;
+ }
+ body:has(> header) .hero .btn{position:relative;z-index:2}
+}
+@media(max-width:380px){
+ body:has(> header) .hero .w{padding-inline:13px}
+ body:has(> header) .hero h1{width:63%;max-width:63%;font-size:25px}
+ body:has(> header) .hero .vis{width:37%;max-width:37%;left:2px;height:210px}
+ body:has(> header) .hero .doc{height:210px;max-height:210px}
+}
