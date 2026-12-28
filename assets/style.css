@@ -856,3 +856,10 @@ body:has(> header) .rv.in{
  transition:none!important;
  will-change:auto!important;
 }
+
+
+/* Subtle orthodontic illustration in the mobile hero whitespace */
+body:has(> header) .hero .hh{position:relative}
+body:has(> header) .hero .hero-ortho-icon{position:absolute;left:8px;bottom:8px;width:clamp(48px,12vw,76px);height:auto;color:#0b8992;opacity:.48;pointer-events:none;z-index:0;filter:drop-shadow(0 5px 8px #17394b12)}
+body:has(> header) .hero .hh h1{position:relative;z-index:1}
+@media(max-width:760px){body:has(> header) .hero .hero-ortho-icon{left:2px;bottom:4px;width:54px;opacity:.42}}
