@@ -673,7 +673,7 @@ body:has(> header) .rv{will-change:transform,opacity}
   grid-template-areas:
    "title image"
    "button button"
-   "intro intro";
+   "credentials credentials";
   column-gap:8px;row-gap:0;
   align-items:end;
   padding:20px 16px 24px!important;
@@ -705,6 +705,12 @@ body:has(> header) .rv{will-change:transform,opacity}
  body:has(> header) .hero .disc,
  body:has(> header) .hero .chip,
  body:has(> header) .hero .tooth{display:none!important}
+ body:has(> header) .hero .doctor-credentials{
+  grid-area:credentials;display:flex;flex-direction:column;gap:2px;
+  margin:10px 0 0!important;text-align:right;position:relative;z-index:3;
+ }
+ body:has(> header) .hero .doctor-credentials strong{font-size:17px;font-weight:800;color:#ad8b5e;line-height:1.8}
+ body:has(> header) .hero .doctor-credentials span{font-size:13px;color:#536777;line-height:1.9}
  body:has(> header) .hero .btn{
   grid-area:button;position:relative!important;z-index:3;
   display:flex!important;width:100%!important;min-height:54px;
@@ -815,21 +821,14 @@ body:has(> header) .rv{will-change:transform,opacity}
 }
 
 
-/* Doctor credentials directly beneath the hero appointment button */
+/* Doctor name first, specialty on the line below, beneath the hero CTA */
 body:has(> header) .hero .doctor-credentials{
- margin-top:16px;display:flex;flex-direction:column;gap:2px;
- color:#183b56;line-height:1.9;
+ display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+ margin-top:14px;color:#536777;line-height:1.9;
 }
-body:has(> header) .hero .doctor-credentials strong{font-size:18px;font-weight:800;color:#ad8b5e}
-body:has(> header) .hero .doctor-credentials span{font-size:14px;color:#536777}
-@media(max-width:760px){
- body:has(> header) .hero .w{
-  grid-template-areas:"title image" "button button" "credentials credentials" "intro intro"!important;
- }
- body:has(> header) .hero .doctor-credentials{
-  grid-area:credentials;position:relative;z-index:3;
-  margin:10px 0 0!important;text-align:right;
- }
- body:has(> header) .hero .doctor-credentials strong{font-size:16px}
- body:has(> header) .hero .doctor-credentials span{font-size:13px}
+body:has(> header) .hero .doctor-credentials strong{
+ display:block;font-size:19px;font-weight:800;color:#ad8b5e;
+}
+body:has(> header) .hero .doctor-credentials span{
+ display:block;font-size:15px;color:#536777;
 }
