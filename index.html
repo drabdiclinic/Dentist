@@ -16,6 +16,7 @@
 <section id="about" class="alt"><div class="w"><h2>دکتر فاطمه عبدی</h2>
 <p class="sub" style="max-width:620px">دندانپزشک و ارتودنتیست. در هر جلسه، مراحل درمان، هزینه و زمان‌بندی برای بیمار شفاف توضیح داده می‌شود و پرونده درمانی هر بیمار به‌صورت منظم ثبت و پیگیری می‌شود.</p>
 </div></section>
+<section id="gallery" class="alt"><div class="w"><h2>گالری تصاویر</h2><p class="sub">مقایسه روند درمان؛ تصاویر قبل و بعد از ارتودنسی</p><div class="ba-gallery"><div class="ba-head"><h3>قبل</h3><h3>بعد</h3></div><div id="beforeAfterGallery" class="ba-rows"><p class="ba-empty">تصاویر گالری پس از بارگذاری نمایش داده می‌شوند.</p></div></div></div></section>
 <section id="booking"><div class="w"><h2>نوبت‌دهی</h2><p class="sub">تاریخ دلخواه را به شمسی انتخاب کنید؛ منشی برای تأیید با شما تماس می‌گیرد.</p>
 <form class="f" id="bf">
 <div><label>نام و نام خانوادگی</label><input name="name" required></div>
@@ -152,4 +153,12 @@ document.getElementById('highlights').hidden=false;document.querySelectorAll('#h
  });
 })();
 </script>
-</body></html>
+<script>
+(async()=>{if(!sb)return;const box=document.getElementById('beforeAfterGallery');try{
+ const {data,error}=await sb.from('gallery_images').select('id,side,position,image_path,alt_text').order('position');
+ if(error)throw error;
+ const rows=Array.from({length:10},(_,i)=>({before:(data||[]).find(x=>x.side==='before'&&x.position===i+1),after:(data||[]).find(x=>x.side==='after'&&x.position===i+1)}));
+ const url=x=>x?sb.storage.from('clinic-gallery').getPublicUrl(x.image_path).data.publicUrl:'';
+ box.innerHTML=rows.map((r,i)=>['before','after'].map(side=>{const x=r[side],u=url(x);return '<div class="ba-cell">'+(u?'<img src="'+u+'" alt="'+esc(x.alt_text|| (side==="before"?"قبل از درمان":"بعد از درمان"))+'" loading="lazy">':'<div class="ba-placeholder">تصویر '+(side==='before'?'قبل':'بعد')+' هنوز بارگذاری نشده است</div>')+'</div>'}).join('')).map((x,i)=>'<div class="ba-row" aria-label="ردیف '+(i+1)+'">'+x+'</div>').join('');
+}catch(e){console.warn('بارگذاری گالری ناموفق بود',e);box.innerHTML='<p class="ba-empty">بارگذاری تصاویر گالری در حال حاضر ممکن نیست.</p>'}})();
+</script></body></html>
