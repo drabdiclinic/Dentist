@@ -813,3 +813,23 @@ body:has(> header) .rv{will-change:transform,opacity}
  #testimonials .testimonial-submit-grid .testimonial-message{grid-column:1}
  #testimonials .testimonial-submit .btn{width:100%}
 }
+
+
+/* Doctor credentials directly beneath the hero appointment button */
+body:has(> header) .hero .doctor-credentials{
+ margin-top:16px;display:flex;flex-direction:column;gap:2px;
+ color:#183b56;line-height:1.9;
+}
+body:has(> header) .hero .doctor-credentials strong{font-size:18px;font-weight:800;color:#ad8b5e}
+body:has(> header) .hero .doctor-credentials span{font-size:14px;color:#536777}
+@media(max-width:760px){
+ body:has(> header) .hero .w{
+  grid-template-areas:"title image" "button button" "credentials credentials" "intro intro"!important;
+ }
+ body:has(> header) .hero .doctor-credentials{
+  grid-area:credentials;position:relative;z-index:3;
+  margin:10px 0 0!important;text-align:right;
+ }
+ body:has(> header) .hero .doctor-credentials strong{font-size:16px}
+ body:has(> header) .hero .doctor-credentials span{font-size:13px}
+}
