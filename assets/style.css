@@ -846,3 +846,13 @@ body:has(> header) .hero .doctor-credentials span{
 .ba-placeholder,.ba-empty{display:flex;width:100%;height:100%;min-height:110px;align-items:center;justify-content:center;text-align:center;padding:12px;color:var(--mut);font-size:13px}
 .ba-empty{min-height:80px}
 @media(max-width:760px){.ba-head,.ba-row{gap:8px}.ba-rows{gap:9px}.ba-cell{border-radius:10px}.ba-placeholder{font-size:11px;min-height:72px;padding:6px}}
+
+
+/* Prevent homepage content from flashing/moving on refresh while reveal observers initialize */
+body:has(> header) .rv,
+body:has(> header) .rv.in{
+ opacity:1!important;
+ transform:none!important;
+ transition:none!important;
+ will-change:auto!important;
+}
