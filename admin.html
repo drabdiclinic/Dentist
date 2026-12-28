@@ -2,7 +2,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>پنل مدیریت | ارتودنسی عبدی</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css"></head><body>
+<link rel="stylesheet" href="assets/style.css"><style>
+.gallery-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.gallery-admin-slot{min-width:0;padding:12px;border:1px solid var(--ln);border-radius:14px;background:#fff}
+.gallery-admin-slot h4{margin:0 0 8px;color:var(--n)}
+.gallery-admin-preview{width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#f2f6f7;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:12px}
+.gallery-admin-preview img{width:100%;height:100%;object-fit:cover}
+.gallery-admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.gallery-admin-actions .btn{flex:1}
+@media(max-width:760px){.gallery-admin-grid{grid-template-columns:minmax(0,1fr);gap:10px}}
+</style></head><body>
 <div id="lg" class="login"><img src="assets/logo.png" alt=""><h2>ورود مدیریت</h2><br>
 <input id="em" type="email" placeholder="ایمیل مدیر" dir="ltr" autofocus><br><br><input id="pw" type="password" placeholder="رمز عبور" dir="ltr"><br><br><button class="btn" onclick="login()">ورود</button><p id="er" style="color:var(--bad)"></p></div>
 <div id="app" hidden>
@@ -10,10 +19,10 @@
 <div style="display:flex;align-items:center"><div id="bw" style="position:relative"><button class="bell" onclick="toggleN()" aria-label="اعلان‌ها"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>اعلان‌ها<b id="bc" hidden>۰</b></button>
 <div class="np" id="np" hidden><h4>اعلان‌ها (اقساط سررسیدشده)</h4><div id="nl"></div></div></div>
 <a href="index.html" style="margin-left:16px">مشاهده سایت</a><a href="#" onclick="sb.auth.signOut().then(()=>location.reload())">خروج</a></div></div></div>
-<div class="w"><div class="tabs"><button id="t1" class="on" onclick="tab(1)">درخواست‌های نوبت</button><button id="t2" onclick="tab(2)">پرونده بیماران</button><button id="t3" onclick="tab(3)">تقویم نوبت‌دهی</button><button id="t4" onclick="tab(4)">کادرهای صفحه اصلی</button><button id="t5" onclick="tab(5)">تصویر اول سایت</button><button id="t6" onclick="tab(6)">نظرات بیماران</button></div>
+<div class="w"><div class="tabs"><button id="t1" class="on" onclick="tab(1)">درخواست‌های نوبت</button><button id="t2" onclick="tab(2)">پرونده بیماران</button><button id="t3" onclick="tab(3)">تقویم نوبت‌دهی</button><button id="t4" onclick="tab(4)">کادرهای صفحه اصلی</button><button id="t5" onclick="tab(5)">تصویر اول سایت</button><button id="t6" onclick="tab(6)">نظرات بیماران</button><button id="t7" onclick="tab(7)">گالری قبل و بعد</button></div>
 <div id="p1" class="tw"></div>
 <div id="p4" hidden><p class="sub">پنج کادر بالای بخش خدمات در سایت. عکس به نسبت ۴ به ۳ بریده و فشرده می‌شود. متن و عنوان با تغییر، خودکار ذخیره می‌شود.</p><div class="hg" id="hg"></div></div>
-<div id="p6" hidden>
+<div id="p7" hidden><div class="card"><h2>مدیریت گالری تصاویر قبل و بعد</h2><p class="sub">برای هر ردیف یک تصویر «قبل» و یک تصویر «بعد» انتخاب کنید. تصاویر در Supabase Storage ذخیره می‌شوند و نسبت نمایش ۱۶:۹ است. حداکثر ۲۰ تصویر، هر فایل تا ۱۰ مگابایت.</p><div id="galleryAdminGrid" class="gallery-admin-grid"></div><p id="galleryAdminStatus" class="sub" role="status"></p></div></div><div id="p6" hidden>
 <div class="card testimonial-admin-form">
 <h2>مدیریت نظرات بیماران</h2>
 <p class="sub">نظر جدید را ثبت کن؛ تا زمانی که منتشر نشده باشد در سایت نمایش داده نمی‌شود.</p>
@@ -54,7 +63,7 @@ function start(){$('lg').hidden=true;$('app').hidden=false;reqs();loadP();notif(
 (async()=>{if(!sb){$('er').textContent='اطلاعات Supabase در assets/config.js وارد نشده است';return}const{data}=await sb.auth.getSession();if(data.session)start()})();
 document.addEventListener('click',e=>{if(!e.target.closest('#bw'))$('np').hidden=true});
 const toggleN=()=>{$('np').hidden=!$('np').hidden};
-function tab(n){[1,2,3,4,5,6].forEach(i=>{$('p'+i).hidden=n!=i;$('t'+i).className=n==i?'on':''})}
+function tab(n){[1,2,3,4,5,6,7].forEach(i=>{$('p'+i).hidden=n!=i;$('t'+i).className=n==i?'on':''});if(n===7)loadGalleryAdmin()}
 function cf(m,fn){const o=document.createElement('div');o.className='mo';o.style.zIndex=120;o.innerHTML=`<div class="card" style="text-align:center;margin:auto;background:#0b2a63"><p>${m}</p><br><button class="btn d">بله، حذف شود</button> <button class="btn o">انصراف</button></div>`;const b=o.querySelectorAll('button');b[0].onclick=()=>{o.remove();fn()};b[1].onclick=()=>o.remove();document.body.append(o)}
 // ---- requests
 async function reqs(){const{data:r}=await sb.from('requests').select('*').order('date_j');
@@ -297,4 +306,42 @@ const deleteTestimonial=id=>cf('این نظر برای همیشه حذف شود�
  if(error){alert('حذف نظر انجام نشد: '+error.message);return}
  await loadTestimonials();
 });
+</script><script>
+let galleryRows=[];
+async function loadGalleryAdmin(){
+ const box=$('galleryAdminGrid');box.innerHTML='در حال دریافت تصاویر...';
+ const {data,error}=await sb.from('gallery_images').select('*').order('position');
+ if(error){box.textContent='دریافت تصاویر ناموفق بود: '+error.message;return}
+ galleryRows=data||[];drawGalleryAdmin();
+}
+function drawGalleryAdmin(){
+ const box=$('galleryAdminGrid');box.innerHTML=Array.from({length:10},(_,i)=>['before','after'].map(side=>{
+ const x=galleryRows.find(v=>v.position===i+1&&v.side===side),u=x?sb.storage.from('clinic-gallery').getPublicUrl(x.image_path).data.publicUrl:'';
+ return '<div class="gallery-admin-slot"><h4>ردیف '+fa(i+1)+' · '+(side==='before'?'قبل':'بعد')+'</h4><div class="gallery-admin-preview">'+(u?'<img src="'+u+'" alt="">':'تصویری انتخاب نشده است')+'</div><div class="gallery-admin-actions"><label class="btn s">انتخاب تصویر<input type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="uploadGalleryImage('+ (i+1)+',\''+side+'\',this)"></label><button class="btn s d" '+(x?'':'disabled')+' onclick="deleteGalleryImage('+ (i+1)+',\''+side+'\')">حذف</button></div></div>'
+ }).join('')).join('');
+}
+async function uploadGalleryImage(position,side,input){
+ const file=input.files&&input.files[0];if(!file)return;
+ const status=$('galleryAdminStatus');if(!file.type.startsWith('image/')){status.textContent='فقط فایل تصویری انتخاب کنید.';return}
+ if(file.size>10*1024*1024){status.textContent='حجم هر تصویر باید کمتر از ۱۰ مگابایت باشد.';return}
+ status.textContent='در حال بارگذاری تصویر...';
+ const old=galleryRows.find(x=>x.position===position&&x.side===side);
+ const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+ const path=side+'/'+position+'-'+Date.now()+'.'+ext;
+ const {error:upErr}=await sb.storage.from('clinic-gallery').upload(path,file,{contentType:file.type,cacheControl:'3600',upsert:false});
+ if(upErr){status.textContent='بارگذاری انجام نشد: '+upErr.message;input.value='';return}
+ const {error:dbErr}=await sb.from('gallery_images').upsert({side,position,image_path:path,alt_text:side==='before'?'قبل از درمان':'بعد از درمان'},{onConflict:'side,position'});
+ if(dbErr){await sb.storage.from('clinic-gallery').remove([path]);status.textContent='ثبت اطلاعات تصویر ناموفق بود: '+dbErr.message;input.value='';return}
+ if(old)await sb.storage.from('clinic-gallery').remove([old.image_path]);
+ status.textContent='تصویر با موفقیت ذخیره شد.';input.value='';await loadGalleryAdmin();
+}
+function deleteGalleryImage(position,side){
+ cf('تصویر این جایگاه حذف شود؟',async()=>{
+ const x=galleryRows.find(v=>v.position===position&&v.side===side);if(!x)return;
+ const {error}=await sb.from('gallery_images').delete().eq('id',x.id);
+ if(error){$('galleryAdminStatus').textContent='حذف ناموفق بود: '+error.message;return}
+ await sb.storage.from('clinic-gallery').remove([x.image_path]);
+ $('galleryAdminStatus').textContent='تصویر حذف شد.';await loadGalleryAdmin();
+ });
+}
 </script></body></html>
