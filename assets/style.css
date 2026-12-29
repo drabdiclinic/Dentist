@@ -875,20 +875,19 @@ body:has(> header) .rv.in{
 
 
 
-/* Mobile hero redesign: headline above portrait, never overlapping */
+/* Mobile hero: restore the headline to the right of the portrait */
 @media (max-width:760px){
  body:has(> header) .hero .w{
   display:grid!important;
-  grid-template-columns:minmax(0,1fr)!important;
-  grid-template-areas:"title" "image" "button" "credentials"!important;
-  row-gap:12px!important;
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)!important;
+  grid-template-areas:"title image" "button button" "credentials credentials"!important;
+  column-gap:8px!important;row-gap:12px!important;
   align-items:center!important;
-  padding:24px 18px 28px!important;
+  padding:22px 14px 26px!important;
  }
  body:has(> header) .hero .w>div:first-child{display:contents!important}
  body:has(> header) .hero .hh{
-  grid-area:title!important;
-  display:block!important;
+  grid-area:title!important;display:block!important;
   width:100%!important;height:auto!important;min-height:0!important;
   min-width:0!important;margin:0!important;padding:0!important;
   overflow:visible!important;
@@ -896,8 +895,8 @@ body:has(> header) .rv.in{
  body:has(> header) .hero .hh h1{
   display:block!important;width:100%!important;max-width:100%!important;
   margin:0!important;padding:0!important;
-  direction:rtl!important;text-align:center!important;
-  font-size:clamp(29px,8.5vw,42px)!important;
+  direction:rtl!important;text-align:right!important;
+  font-size:clamp(25px,6.6vw,35px)!important;
   line-height:1.55!important;font-weight:900!important;
   white-space:normal!important;letter-spacing:0!important;
  }
@@ -905,15 +904,16 @@ body:has(> header) .rv.in{
   display:block!important;width:100%!important;
   white-space:normal!important;font-size:inherit!important;
   font-weight:900!important;line-height:1.5!important;
-  text-align:center!important;letter-spacing:0!important;
+  text-align:right!important;letter-spacing:0!important;
  }
  body:has(> header) .hero .hh h1 .hero-line-accent{color:#087783!important}
  body:has(> header) .hero .vis{
   grid-area:image!important;position:relative!important;
-  inset:auto!important;justify-self:center!important;
-  width:min(76%,300px)!important;max-width:300px!important;
-  height:250px!important;margin:0!important;
-  overflow:hidden!important;
+  inset:auto!important;justify-self:center!important;align-self:center!important;
+  width:100%!important;max-width:190px!important;
+  height:clamp(190px,55vw,245px)!important;margin:0!important;
+  overflow:hidden!important;background:transparent!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
  }
  body:has(> header) .hero .doc{
   position:absolute!important;left:50%!important;bottom:0!important;top:auto!important;
@@ -926,14 +926,14 @@ body:has(> header) .rv.in{
  body:has(> header) .hero .tooth{display:none!important}
  body:has(> header) .hero .btn{
   grid-area:button!important;display:flex!important;width:100%!important;
-  min-height:52px!important;margin:0!important;position:relative!important;
+  min-height:50px!important;margin:0!important;position:relative!important;
  }
  body:has(> header) .hero .doctor-credentials{
   grid-area:credentials!important;display:flex!important;flex-direction:column!important;
-  gap:2px!important;margin:0!important;text-align:center!important;
+  gap:2px!important;margin:0!important;text-align:right!important;
  }
 }
 @media (max-width:380px){
- body:has(> header) .hero .hh h1{font-size:clamp(27px,8vw,33px)!important}
- body:has(> header) .hero .vis{height:220px!important}
+ body:has(> header) .hero .hh h1{font-size:clamp(23px,6.4vw,27px)!important}
+ body:has(> header) .hero .vis{height:190px!important}
 }
