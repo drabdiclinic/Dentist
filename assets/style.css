@@ -874,60 +874,66 @@ body:has(> header) .rv.in{
 
 
 
-/* Clean mobile hero typography: three distinct, justified lines beside the portrait */
+
+/* Mobile hero redesign: headline above portrait, never overlapping */
 @media (max-width:760px){
  body:has(> header) .hero .w{
-  grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)!important;
-  grid-template-areas:"title image" "button button" "credentials credentials"!important;
-  column-gap:8px!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-areas:"title" "image" "button" "credentials"!important;
+  row-gap:12px!important;
   align-items:center!important;
+  padding:24px 18px 28px!important;
  }
+ body:has(> header) .hero .w>div:first-child{display:contents!important}
  body:has(> header) .hero .hh{
   grid-area:title!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:stretch!important;
-  width:100%!important;
-  height:270px!important;
-  min-height:270px!important;
-  min-width:0!important;
-  margin:0!important;
-  overflow:hidden!important;
- }
- body:has(> header) .hero .hh h1{
   display:block!important;
-  width:100%!important;
-  max-width:100%!important;
-  min-width:0!important;
-  margin:0!important;
-  padding:0!important;
-  direction:rtl!important;
-  text-align:justify!important;
-  text-align-last:justify!important;
-  text-justify:inter-character!important;
-  font-size:clamp(12px,3.8vw,16px)!important;
-  font-weight:900!important;
-  line-height:2.15!important;
-  white-space:normal!important;
+  width:100%!important;height:auto!important;min-height:0!important;
+  min-width:0!important;margin:0!important;padding:0!important;
   overflow:visible!important;
  }
+ body:has(> header) .hero .hh h1{
+  display:block!important;width:100%!important;max-width:100%!important;
+  margin:0!important;padding:0!important;
+  direction:rtl!important;text-align:center!important;
+  font-size:clamp(29px,8.5vw,42px)!important;
+  line-height:1.55!important;font-weight:900!important;
+  white-space:normal!important;letter-spacing:0!important;
+ }
  body:has(> header) .hero .hh h1 .hero-line{
-  display:block!important;
-  box-sizing:border-box!important;
-  width:100%!important;
-  max-width:100%!important;
-  white-space:nowrap!important;
-  text-align:justify!important;
-  text-align-last:justify!important;
-  text-justify:inter-character!important;
-  font-size:inherit!important;
-  font-weight:900!important;
-  line-height:2.15!important;
-  letter-spacing:0!important;
+  display:block!important;width:100%!important;
+  white-space:normal!important;font-size:inherit!important;
+  font-weight:900!important;line-height:1.5!important;
+  text-align:center!important;letter-spacing:0!important;
  }
  body:has(> header) .hero .hh h1 .hero-line-accent{color:#087783!important}
+ body:has(> header) .hero .vis{
+  grid-area:image!important;position:relative!important;
+  inset:auto!important;justify-self:center!important;
+  width:min(76%,300px)!important;max-width:300px!important;
+  height:250px!important;margin:0!important;
+  overflow:hidden!important;
+ }
+ body:has(> header) .hero .doc{
+  position:absolute!important;left:50%!important;bottom:0!important;top:auto!important;
+  height:100%!important;width:auto!important;max-width:100%!important;
+  object-fit:contain!important;object-position:center bottom!important;
+  transform:translateX(-50%)!important;
+ }
+ body:has(> header) .hero .disc,
+ body:has(> header) .hero .chip,
+ body:has(> header) .hero .tooth{display:none!important}
+ body:has(> header) .hero .btn{
+  grid-area:button!important;display:flex!important;width:100%!important;
+  min-height:52px!important;margin:0!important;position:relative!important;
+ }
+ body:has(> header) .hero .doctor-credentials{
+  grid-area:credentials!important;display:flex!important;flex-direction:column!important;
+  gap:2px!important;margin:0!important;text-align:center!important;
+ }
 }
 @media (max-width:380px){
- body:has(> header) .hero .hh{height:245px!important;min-height:245px!important}
- body:has(> header) .hero .hh h1{font-size:clamp(11px,3.6vw,14px)!important}
+ body:has(> header) .hero .hh h1{font-size:clamp(27px,8vw,33px)!important}
+ body:has(> header) .hero .vis{height:220px!important}
 }
