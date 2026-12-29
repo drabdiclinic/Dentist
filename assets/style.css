@@ -875,43 +875,40 @@ body:has(> header) .rv.in{
 
 
 
-/* Mobile hero: restore the headline to the right of the portrait */
+/* Mobile hero: balanced right-aligned headline and larger portrait */
 @media (max-width:760px){
  body:has(> header) .hero .w{
   display:grid!important;
-  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
   grid-template-areas:"title image" "button button" "credentials credentials"!important;
   column-gap:8px!important;row-gap:12px!important;
   align-items:center!important;
-  padding:22px 14px 26px!important;
+  padding:18px 12px 24px!important;
  }
  body:has(> header) .hero .w>div:first-child{display:contents!important}
  body:has(> header) .hero .hh{
   grid-area:title!important;display:block!important;
   width:100%!important;height:auto!important;min-height:0!important;
-  min-width:0!important;margin:0!important;padding:0!important;
-  overflow:visible!important;
+  min-width:0!important;margin:0!important;padding:0!important;overflow:visible!important;
  }
  body:has(> header) .hero .hh h1{
   display:block!important;width:100%!important;max-width:100%!important;
-  margin:0!important;padding:0!important;
-  direction:rtl!important;text-align:right!important;
-  font-size:clamp(25px,6.6vw,35px)!important;
-  line-height:1.55!important;font-weight:900!important;
+  margin:0!important;padding:0!important;direction:rtl!important;text-align:right!important;
+  font-size:clamp(22px,6.1vw,32px)!important;
+  line-height:1.48!important;font-weight:900!important;
   white-space:normal!important;letter-spacing:0!important;
  }
  body:has(> header) .hero .hh h1 .hero-line{
-  display:block!important;width:100%!important;
-  white-space:normal!important;font-size:inherit!important;
-  font-weight:900!important;line-height:1.5!important;
+  display:block!important;width:100%!important;white-space:normal!important;
+  font-size:inherit!important;font-weight:900!important;line-height:1.48!important;
   text-align:right!important;letter-spacing:0!important;
  }
  body:has(> header) .hero .hh h1 .hero-line-accent{color:#087783!important}
  body:has(> header) .hero .vis{
   grid-area:image!important;position:relative!important;
   inset:auto!important;justify-self:center!important;align-self:center!important;
-  width:100%!important;max-width:190px!important;
-  height:clamp(190px,55vw,245px)!important;margin:0!important;
+  width:100%!important;max-width:240px!important;
+  height:clamp(225px,65vw,285px)!important;margin:0!important;
   overflow:hidden!important;background:transparent!important;
   border:0!important;border-radius:0!important;box-shadow:none!important;
  }
@@ -934,6 +931,6 @@ body:has(> header) .rv.in{
  }
 }
 @media (max-width:380px){
- body:has(> header) .hero .hh h1{font-size:clamp(23px,6.4vw,27px)!important}
- body:has(> header) .hero .vis{height:190px!important}
+ body:has(> header) .hero .hh h1{font-size:clamp(21px,5.9vw,25px)!important}
+ body:has(> header) .hero .vis{height:225px!important}
 }
