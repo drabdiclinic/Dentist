@@ -889,19 +889,20 @@ body:has(> header) .rv.in{
 }
 
 
-/* Clean, bold Persian hero headline on mobile */
+/* Mobile hero: three full-width justified Persian lines */
 @media (max-width:760px){
  body:has(> header) .hero .hh h1{
-  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
   width:100%!important;max-width:100%!important;
   margin:0!important;padding:0!important;
-  direction:rtl!important;text-align:right!important;text-align-last:auto!important;
+  direction:rtl!important;text-align:justify!important;text-align-last:justify!important;
   white-space:normal!important;word-spacing:normal!important;letter-spacing:0!important;
   font-size:clamp(23px,6.1vw,30px)!important;
-  font-weight:800!important;line-height:1.75!important;
+  font-weight:900!important;line-height:1.75!important;
  }
  body:has(> header) .hero .hh h1 .hero-line{
-  display:block!important;width:100%;font-weight:800!important;
+  display:block!important;box-sizing:border-box!important;width:100%!important;
+  font-weight:900!important;text-align:justify!important;text-align-last:justify!important;
   white-space:nowrap!important;letter-spacing:0!important;
  }
  body:has(> header) .hero .hh h1 .hero-line-accent{color:#087783!important}
