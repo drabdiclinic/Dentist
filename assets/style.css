@@ -873,79 +873,61 @@ body:has(> header) .rv.in{
 @media(max-width:760px){#highlights .hl{grid-template-columns:minmax(0,1fr);gap:12px}#highlights .hl .hb:last-child:nth-child(odd){width:auto;justify-self:stretch}#highlights .hb{flex-direction:row;align-items:center;min-height:0;padding:12px;gap:12px}#highlights .hi{flex:0 0 36%;width:36%;aspect-ratio:1/1}#highlights .ht h3{font-size:16px}#highlights .ht p{font-size:12px;line-height:1.9}#highlights .hi-placeholder{min-height:0;font-size:11px}}
 
 
-/* Mobile hero headline: keep the three lines naturally right-aligned */
+
+/* Clean mobile hero typography: three distinct, justified lines beside the portrait */
 @media (max-width:760px){
- body:has(> header) .hero .hh{width:100%;min-width:0;justify-content:flex-start}
- body:has(> header) .hero .hh h1{
-  width:100%;max-width:100%;
-  font-size:clamp(21px,6.2vw,29px)!important;
-  line-height:1.75!important;
-  text-align:right!important;
-  text-align-last:right!important;
-  white-space:nowrap;
-  letter-spacing:0;
-  margin:0 0 7px;
+ body:has(> header) .hero .w{
+  grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)!important;
+  grid-template-areas:"title image" "button button" "credentials credentials"!important;
+  column-gap:8px!important;
+  align-items:center!important;
  }
-}
-
-
-/* Mobile hero: three full-width justified Persian lines */
-@media (max-width:760px){
- body:has(> header) .hero .hh h1{
-  display:flex!important;flex-direction:column!important;align-items:stretch!important;
-  width:100%!important;max-width:100%!important;
-  margin:0!important;padding:0!important;
-  direction:rtl!important;text-align:justify!important;text-align-last:justify!important;
-  text-justify:inter-character!important;
-  white-space:normal!important;word-spacing:normal!important;letter-spacing:0!important;
-  font-size:clamp(23px,6.1vw,30px)!important;
-  font-weight:900!important;line-height:1.75!important;
- }
- body:has(> header) .hero .hh h1 .hero-line{
-  display:block!important;box-sizing:border-box!important;width:100%!important;
-  font-weight:900!important;text-align:justify!important;text-align-last:justify!important;
-  text-justify:inter-character!important;
-  white-space:nowrap!important;letter-spacing:0!important;
- }
- body:has(> header) .hero .hh h1 .hero-line-accent{color:#087783!important}
-}
-
-
-/* Final mobile hero fix: keep the exact headline on three separate lines beside the portrait */
-@media (max-width:760px){
  body:has(> header) .hero .hh{
   grid-area:title!important;
-  width:100%!important;min-width:0!important;
-  height:270px!important;min-height:270px!important;
-  overflow:visible!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  width:100%!important;
+  height:270px!important;
+  min-height:270px!important;
+  min-width:0!important;
+  margin:0!important;
+  overflow:hidden!important;
  }
  body:has(> header) .hero .hh h1{
   display:block!important;
-  box-sizing:border-box!important;
-  width:100%!important;max-width:100%!important;
-  margin:0!important;padding:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
   direction:rtl!important;
-  font-size:clamp(14px,4.5vw,20px)!important;
-  font-weight:900!important;line-height:2!important;
-  text-align:justify!important;text-align-last:justify!important;
+  text-align:justify!important;
+  text-align-last:justify!important;
   text-justify:inter-character!important;
-  white-space:normal!important;overflow-wrap:normal!important;
+  font-size:clamp(12px,3.8vw,16px)!important;
+  font-weight:900!important;
+  line-height:2.15!important;
+  white-space:normal!important;
+  overflow:visible!important;
  }
  body:has(> header) .hero .hh h1 .hero-line{
   display:block!important;
-  width:100%!important;max-width:100%!important;
   box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
   white-space:nowrap!important;
-  font-size:inherit!important;font-weight:900!important;
-  line-height:2!important;
-  text-align:justify!important;text-align-last:justify!important;
+  text-align:justify!important;
+  text-align-last:justify!important;
   text-justify:inter-character!important;
+  font-size:inherit!important;
+  font-weight:900!important;
+  line-height:2.15!important;
   letter-spacing:0!important;
  }
  body:has(> header) .hero .hh h1 .hero-line-accent{color:#087783!important}
 }
 @media (max-width:380px){
  body:has(> header) .hero .hh{height:245px!important;min-height:245px!important}
- body:has(> header) .hero .hh h1{font-size:clamp(13px,4.3vw,17px)!important}
+ body:has(> header) .hero .hh h1{font-size:clamp(11px,3.6vw,14px)!important}
 }
