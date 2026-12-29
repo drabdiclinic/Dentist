@@ -858,3 +858,16 @@ body:has(> header) .rv.in{
 }
 
 
+
+
+/* Seven orthodontic service cards */
+#highlights .w>h2{color:#087783}
+#highlights .w>.sub{color:#71838b}
+#highlights .hl{gap:16px}
+#highlights .hb{direction:rtl;min-height:166px;padding:14px;gap:16px;background:#fff;border:1px solid #dfe8eb;box-shadow:0 8px 24px #17394b0d;backdrop-filter:none}
+#highlights .ht h3{color:#087783;font-size:19px;font-weight:800}
+#highlights .ht p{color:#687b83;font-size:14px;line-height:2}
+#highlights .hi{flex:0 0 38%;aspect-ratio:4/3;border-radius:16px;background:#edf4f5;box-shadow:none;border:1px solid #e6eef0}
+#highlights .hi img{object-fit:cover}
+#highlights .hi-placeholder{width:100%;height:100%;min-height:110px;display:grid;place-items:center;color:#789098;font-size:13px;font-weight:600;background:linear-gradient(145deg,#f3f8f9,#e7f0f2)}
+@media(max-width:760px){#highlights .hl{grid-template-columns:minmax(0,1fr);gap:12px}#highlights .hl .hb:last-child:nth-child(odd){width:auto;justify-self:stretch}#highlights .hb{flex-direction:row;align-items:center;min-height:0;padding:12px;gap:12px}#highlights .hi{flex:0 0 36%;width:36%;aspect-ratio:1/1}#highlights .ht h3{font-size:16px}#highlights .ht p{font-size:12px;line-height:1.9}#highlights .hi-placeholder{min-height:0;font-size:11px}}
