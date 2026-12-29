@@ -21,7 +21,7 @@
 <a href="index.html" style="margin-left:16px">مشاهده سایت</a><a href="#" onclick="sb.auth.signOut().then(()=>location.reload())">خروج</a></div></div></div>
 <div class="w"><div class="tabs"><button id="t1" class="on" onclick="tab(1)">درخواست‌های نوبت</button><button id="t2" onclick="tab(2)">پرونده بیماران</button><button id="t3" onclick="tab(3)">تقویم نوبت‌دهی</button><button id="t4" onclick="tab(4)">کادرهای صفحه اصلی</button><button id="t5" onclick="tab(5)">تصویر اول سایت</button><button id="t6" onclick="tab(6)">نظرات بیماران</button><button id="t7" onclick="tab(7)">گالری قبل و بعد</button></div>
 <div id="p1" class="tw"></div>
-<div id="p4" hidden><p class="sub">پنج کادر بالای بخش خدمات در سایت. عکس به نسبت ۴ به ۳ بریده و فشرده می‌شود. متن و عنوان با تغییر، خودکار ذخیره می‌شود.</p><div class="hg" id="hg"></div></div>
+<div id="p4" hidden><p class="sub">هفت کادر خدمات ارتودنسی سایت. برای هر خدمت می‌توانید تصویر ۴ به ۳ انتخاب کنید؛ عنوان و توضیح کوتاه با تغییر، خودکار در Supabase ذخیره می‌شود.</p><div class="hg" id="hg"></div></div>
 <div id="p7" hidden><div class="card"><h2>مدیریت گالری تصاویر قبل و بعد</h2><p class="sub">برای هر ردیف یک تصویر «قبل» و یک تصویر «بعد» انتخاب کنید. تصاویر در Supabase Storage ذخیره می‌شوند و نسبت نمایش ۱۶:۹ است. حداکثر ۲۰ تصویر، هر فایل تا ۱۰ مگابایت.</p><div id="galleryAdminGrid" class="gallery-admin-grid"></div><p id="galleryAdminStatus" class="sub" role="status"></p></div></div><div id="p6" hidden>
 <div class="card testimonial-admin-form">
 <h2>مدیریت نظرات بیماران</h2>
@@ -80,7 +80,7 @@ async function togW(i){CW=CW.includes(i)?CW.filter(x=>x!=i):[...CW,i];drawWk();a
 // ---- home highlight boxes
 let H={};
 async function loadH(){const{data}=await sb.from('highlights').select('*').order('id');H={};(data||[]).forEach(x=>H[x.id]=x);drawH()}
-function drawH(){$('hg').innerHTML=[1,2,3,4,5].map(i=>{const x=H[i]||{};return `<div class="card he"><div class="hp" id="hp${i}">${x.image?`<img src="${x.image}" alt="">`:'بدون عکس (۴ به ۳)'}</div>
+function drawH(){$('hg').innerHTML=[1,2,3,4,5,6,7].map(i=>{const x=H[i]||{};return `<div class="card he"><div class="hp" id="hp${i}">${x.image?`<img src="${x.image}" alt="${esc(x.title||'تصویر خدمت')}">`:`جای تصویر خدمت ${fa(i)} (۴ به ۳)`}</div>
 <div class="hr"><label class="btn s">انتخاب / تغییر عکس<input type="file" accept="image/*" hidden onchange="upImg(${i},this)"></label><button class="btn s d" onclick="delImg(${i})" ${x.image?'':'disabled'}>حذف عکس</button></div>
 <input placeholder="عنوان (اختیاری)" value="${esc(x.title)}" onchange="saveH(${i},'title',this.value)"><textarea rows="3" placeholder="متن کادر" onchange="saveH(${i},'body',this.value)">${esc(x.body)}</textarea><small id="hs${i}"></small></div>`}).join('')}
 async function saveH(i,k,v){H[i]={...(H[i]||{}),id:i,[k]:v};const{error}=await sb.from('highlights').upsert({id:i,title:H[i].title||null,body:H[i].body||null,image:H[i].image||null});
