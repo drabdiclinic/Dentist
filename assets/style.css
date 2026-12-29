@@ -887,3 +887,22 @@ body:has(> header) .rv.in{
   margin:0 0 7px;
  }
 }
+
+
+/* Clean, bold Persian hero headline on mobile */
+@media (max-width:760px){
+ body:has(> header) .hero .hh h1{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  width:100%!important;max-width:100%!important;
+  margin:0!important;padding:0!important;
+  direction:rtl!important;text-align:right!important;text-align-last:auto!important;
+  white-space:normal!important;word-spacing:normal!important;letter-spacing:0!important;
+  font-size:clamp(23px,6.1vw,30px)!important;
+  font-weight:800!important;line-height:1.75!important;
+ }
+ body:has(> header) .hero .hh h1 .hero-line{
+  display:block!important;width:100%;font-weight:800!important;
+  white-space:nowrap!important;letter-spacing:0!important;
+ }
+ body:has(> header) .hero .hh h1 .hero-line-accent{color:#087783!important}
+}
