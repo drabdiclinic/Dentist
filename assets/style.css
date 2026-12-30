@@ -1033,3 +1033,16 @@ body:has(> header) .hero .w>div:first-child{width:100%;max-width:100%;padding:0!
  body:has(> header) #highlights .hb{flex-direction:row;align-items:center;}
  body:has(> header) #highlights .hi{flex:0 0 42%;width:auto;aspect-ratio:4/3;}
 }
+
+
+/* Mobile: place booking image on its own full-width grid row, matching the booking button */
+@media(max-width:760px){
+ body:has(> header) .hero .w{
+  grid-template-areas:"title image" "booking booking" "button button" "credentials credentials"!important;
+ }
+ body:has(> header) .hero .booking-image-wrap{
+  grid-area:booking!important;grid-column:1/-1!important;
+  width:100%!important;max-width:none!important;justify-self:stretch!important;
+  margin:0!important;
+ }
+}
