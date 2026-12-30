@@ -1003,7 +1003,7 @@ body:has(> header) .rv.in{
 
 /* Square image directly above the online booking form */
 #booking .booking-image-wrap{
- width:100%;max-width:700px;margin:0 0 16px;
+ width:100%;max-width:820px;margin:0 auto 16px;
  overflow:hidden;border-radius:22px;border:1px solid #ffffff33;
  aspect-ratio:1/1;background:#ffffff12;
 }
