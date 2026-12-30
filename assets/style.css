@@ -1022,7 +1022,7 @@ body:has(> header) .rv.in{
 body:has(> header) .hero .w{display:block;min-height:0;max-width:1180px;padding-top:38px;padding-bottom:38px}
 body:has(> header) .hero .w>div:first-child{width:100%;max-width:100%;padding:0!important}
 
-/* Mobile: keep homepage booking image aligned with the booking button */
+/* Mobile: match homepage booking image width to the online booking button */
 @media(max-width:760px){
- body:has(> header) .hero .booking-image-wrap{width:calc(100% - 4px);max-width:360px;margin:0 auto 18px;}
+ body:has(> header) .hero .booking-image-wrap{width:100%;max-width:none;margin:0 0 18px;}
 }
