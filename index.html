@@ -3,7 +3,7 @@
 <title>کلینیک ارتودنسی عبدی | دکتر فاطمه عبدی</title>
 <meta name="description" content="کلینیک دندانپزشکی و ارتودنسی دکتر فاطمه عبدی؛ نوبت‌دهی آنلاین">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261230-5"></head><body>
+<link rel="stylesheet" href="assets/style.css?v=20261230-6"></head><body>
 <header><div class="w"><a href="#"><img src="assets/logo.png" alt="ارتودنسی عبدی"></a>
 <nav><a href="#about">درباره پزشک</a><a href="#booking">نوبت‌دهی</a><a href="#contact">تماس با ما</a><a href="#" onclick="openRec();return false">پرونده بیمار</a></nav>
 <div style="display:flex;gap:8px"><a class="btn o" href="#" onclick="openRec();return false">پرونده بیمار</a><a class="btn" href="#booking">نوبت آنلاین</a></div></div></header>
@@ -63,7 +63,7 @@ const dsel=document.getElementById('dsel'),dpop=document.getElementById('dpop'),
 const cal=jcal(dpop,{isOff,canPick:(ds,wd,off)=>!off&&ds>=td(),pick:ds=>{selDate=ds;dsel.value=fa(ds);dpop.hidden=true},sel:()=>selDate});
 dsel.onclick=()=>{dpop.hidden=!dpop.hidden};
 document.addEventListener('click',e=>{if(!e.composedPath().includes(document.getElementById('jd')))dpop.hidden=true});
-(async()=>{try{if(sb){const{data}=await sb.from('settings').select('*');(data||[]).forEach(r=>{if(r.key=='closed_weekdays')CW=r.value||[];if(r.key=='closed_dates')CD=r.value||[];if(r.key=='booking_image'&&typeof r.value==='string'&&r.value.startsWith('data:image/')){const bi=document.getElementById('bookingImage');bi.src=r.value;document.getElementById('bookingImageWrap').hidden=false}})}}catch(e){console.warn('تنظیمات تصویر بارگذاری نشد',e)}finally{cal.draw()}})();
+(async()=>{try{if(sb){const{data,error}=await sb.from('settings').select('key,value').in('key',['closed_weekdays','closed_dates','booking_image']);if(error)throw error;(data||[]).forEach(r=>{if(r.key==='closed_weekdays')CW=r.value||[];if(r.key==='closed_dates')CD=r.value||[]});const imageRow=(data||[]).find(r=>r.key==='booking_image');const imageValue=imageRow&&imageRow.value;if(typeof imageValue==='string'&&/^data:image\\/(webp|png|jpe?g|gif);base64,/i.test(imageValue)){const bi=document.getElementById('bookingImage'),wrap=document.getElementById('bookingImageWrap');bi.onload=()=>{wrap.hidden=false};bi.onerror=()=>{wrap.hidden=true;console.warn('تصویر نوبت آنلاین قابل نمایش نیست')};bi.src=imageValue;if(bi.complete&&bi.naturalWidth>0)wrap.hidden=false}}}catch(e){console.warn('تنظیمات تصویر بارگذاری نشد',e)}finally{cal.draw()}})();
 document.getElementById('bf').onsubmit=async e=>{e.preventDefault();
 const f=Object.fromEntries(new FormData(e.target)),t=jtoday(),date=selDate,ok=document.getElementById('ok'),bad=m=>{ok.style.cssText='display:block;background:#ff8a8a33;color:var(--bad)';ok.textContent=m};
 if(!date)return bad('لطفاً تاریخ درخواستی را انتخاب کنید.');if(isOff(date,jmap()[date]))return bad('در این روز نوبت نداریم؛ روز دیگری را انتخاب کنید.');if(date<jstr(t.y,t.m,t.d))return bad('تاریخ انتخابی گذشته است؛ تاریخ امروز یا بعد را انتخاب کنید.');
