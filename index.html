@@ -8,6 +8,7 @@
 <nav><a href="#about">درباره پزشک</a><a href="#booking">نوبت‌دهی</a><a href="#contact">تماس با ما</a><a href="#" onclick="openRec();return false">پرونده بیمار</a></nav>
 <div style="display:flex;gap:8px"><a class="btn o" href="#" onclick="openRec();return false">پرونده بیمار</a><a class="btn" href="#booking">نوبت آنلاین</a></div></div></header>
 <div class="hero"><div class="w"><div style="padding-bottom:20px">
+<div class="booking-image-wrap" id="bookingImageWrap" hidden><img id="bookingImage" alt="تصویر معرفی نوبت آنلاین" loading="eager" fetchpriority="high"></div>
 <a class="btn" href="#booking">نوبت آنلاین</a><div class="doctor-credentials"><strong>دکتر فاطمه عبدی</strong><span>متخصص ارتودنسی و ارتوپدی فک و صورت</span></div></div>
 </div></div></div>
 <div class="wire"></div>
@@ -17,7 +18,6 @@
 </div></section>
 <section id="gallery" class="alt"><div class="w"><h2>گالری تصاویر</h2><p class="sub">مقایسه روند درمان؛ تصاویر قبل و بعد از ارتودنسی</p><div class="ba-gallery"><div class="ba-head"><h3>قبل</h3><h3>بعد</h3></div><div id="beforeAfterGallery" class="ba-rows"><p class="ba-empty">تصاویر گالری پس از بارگذاری نمایش داده می‌شوند.</p></div></div></div></section>
 <section id="booking"><div class="w"><h2>نوبت‌دهی</h2><p class="sub">تاریخ دلخواه را به شمسی انتخاب کنید؛ منشی برای تأیید با شما تماس می‌گیرد.</p>
-<div class="booking-image-wrap" id="bookingImageWrap" hidden><img id="bookingImage" alt="تصویر معرفی نوبت آنلاین" loading="eager" fetchpriority="high"></div>
 <form class="f" id="bf">
 <div><label>نام و نام خانوادگی</label><input name="name" required></div>
 <div><label>شماره تماس</label><input name="phone" inputmode="tel" pattern="0?9\d{9}" title="شماره موبایل مثل 09123456789" required></div>
