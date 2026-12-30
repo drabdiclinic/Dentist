@@ -934,3 +934,51 @@ body:has(> header) .rv.in{
  body:has(> header) .hero .hh h1{font-size:clamp(21px,5.9vw,25px)!important}
  body:has(> header) .hero .vis{height:225px!important}
 }
+
+
+/* Homepage hero correction: larger portrait, with the Persian headline on its right */
+@media (min-width:761px){
+ body:has(> header) .hero .w{
+  grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)!important;
+  gap:clamp(20px,3vw,42px)!important;
+ }
+ body:has(> header) .hero .vis{
+  width:100%!important;max-width:580px!important;
+  height:clamp(440px,43vw,560px)!important;
+ }
+ body:has(> header) .hero .hh h1{
+  direction:rtl!important;text-align:right!important;
+ }
+}
+@media (max-width:760px){
+ body:has(> header) .hero .w{
+  grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)!important;
+  grid-template-areas:"title image" "button button" "credentials credentials"!important;
+  column-gap:8px!important;row-gap:10px!important;
+ }
+ body:has(> header) .hero .hh h1{
+  font-size:clamp(20px,5.6vw,29px)!important;
+  line-height:1.5!important;text-align:right!important;
+ }
+ body:has(> header) .hero .vis{
+  width:100%!important;max-width:none!important;
+  height:clamp(260px,78vw,330px)!important;
+ }
+ body:has(> header) .hero .doc{
+  width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center bottom!important;
+ }
+}
+@media (max-width:380px){
+ body:has(> header) .hero .w{
+  grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr)!important;
+  column-gap:6px!important;
+ }
+ body:has(> header) .hero .hh h1{
+  font-size:clamp(19px,5.4vw,22px)!important;
+ }
+ body:has(> header) .hero .vis{
+  height:clamp(245px,75vw,285px)!important;
+ }
+}
