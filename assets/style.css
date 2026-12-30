@@ -1026,3 +1026,10 @@ body:has(> header) .hero .w>div:first-child{width:100%;max-width:100%;padding:0!
 @media(max-width:760px){
  body:has(> header) .hero .booking-image-wrap{width:100%;max-width:none;margin:0 0 18px;}
 }
+
+
+/* Balanced service cards: larger side image, concise matching description */
+@media(max-width:760px){
+ body:has(> header) #highlights .hb{flex-direction:row;align-items:center;}
+ body:has(> header) #highlights .hi{flex:0 0 42%;width:auto;aspect-ratio:4/3;}
+}
