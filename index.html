@@ -3,13 +3,13 @@
 <title>کلینیک ارتودنسی عبدی | دکتر فاطمه عبدی</title>
 <meta name="description" content="کلینیک دندانپزشکی و ارتودنسی دکتر فاطمه عبدی؛ نوبت‌دهی آنلاین">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261230-4"></head><body>
+<link rel="stylesheet" href="assets/style.css?v=20261230-5"></head><body>
 <header><div class="w"><a href="#"><img src="assets/logo.png" alt="ارتودنسی عبدی"></a>
 <nav><a href="#about">درباره پزشک</a><a href="#booking">نوبت‌دهی</a><a href="#contact">تماس با ما</a><a href="#" onclick="openRec();return false">پرونده بیمار</a></nav>
 <div style="display:flex;gap:8px"><a class="btn o" href="#" onclick="openRec();return false">پرونده بیمار</a><a class="btn" href="#booking">نوبت آنلاین</a></div></div></header>
 <div class="hero"><div class="w"><div style="padding-bottom:20px">
 <a class="btn" href="#booking">نوبت آنلاین</a><div class="doctor-credentials"><strong>دکتر فاطمه عبدی</strong><span>متخصص ارتودنسی و ارتوپدی فک و صورت</span></div></div>
-<div class="vis"><div class="disc"></div><svg viewBox="0 0 100 115" class="tooth"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#dff4fb"/><stop offset="1" stop-color="#8fd3ea"/></linearGradient><filter id="f"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#00314f" flood-opacity=".45"/></filter></defs><path filter="url(#f)" fill="url(#g)" d="M50 10C30 0 10 15 12 40c2 20 10 30 14 55 2 13 10 15 14 0 4-15 6-23 10-23s6 8 10 23c4 15 12 13 14 0 4-25 12-35 14-55C90 15 70 0 50 10Z"/><ellipse cx="32" cy="28" rx="9" ry="14" fill="#fff" opacity=".75" transform="rotate(-20 32 28)"/></svg><img class="doc" alt="دکتر فاطمه عبدی" style="opacity:0"></div></div></div>
+</div></div></div>
 <div class="wire"></div>
 <section id="highlights"><div class="w"><h2>خدمات ارتودنسی</h2><div class="hl" id="hl" aria-live="polite"><div class="hl-placeholder" aria-hidden="true"></div><div class="hl-placeholder" aria-hidden="true"></div><div class="hl-placeholder" aria-hidden="true"></div><div class="hl-placeholder" aria-hidden="true"></div><div class="hl-placeholder" aria-hidden="true"></div><div class="hl-placeholder" aria-hidden="true"></div><div class="hl-placeholder" aria-hidden="true"></div></div></div></section>
 <section id="about" class="alt"><div class="w"><h2>دکتر فاطمه عبدی</h2>
@@ -63,7 +63,7 @@ const dsel=document.getElementById('dsel'),dpop=document.getElementById('dpop'),
 const cal=jcal(dpop,{isOff,canPick:(ds,wd,off)=>!off&&ds>=td(),pick:ds=>{selDate=ds;dsel.value=fa(ds);dpop.hidden=true},sel:()=>selDate});
 dsel.onclick=()=>{dpop.hidden=!dpop.hidden};
 document.addEventListener('click',e=>{if(!e.composedPath().includes(document.getElementById('jd')))dpop.hidden=true});
-(async()=>{const hero=document.querySelector('.doc');try{if(sb){const{data}=await sb.from('settings').select('*');(data||[]).forEach(r=>{if(r.key=='closed_weekdays')CW=r.value||[];if(r.key=='closed_dates')CD=r.value||[];if(r.key=='hero_image'&&typeof r.value==='string'&&r.value.startsWith('data:image/'))hero.src=r.value;if(r.key=='booking_image'&&typeof r.value==='string'&&r.value.startsWith('data:image/')){const bi=document.getElementById('bookingImage');bi.src=r.value;document.getElementById('bookingImageWrap').hidden=false}});if(hero.decode)await hero.decode().catch(()=>{});}}catch(e){console.warn('تنظیمات تصویر بارگذاری نشد',e)}finally{hero.style.opacity='1';cal.draw()}})();
+(async()=>{try{if(sb){const{data}=await sb.from('settings').select('*');(data||[]).forEach(r=>{if(r.key=='closed_weekdays')CW=r.value||[];if(r.key=='closed_dates')CD=r.value||[];if(r.key=='booking_image'&&typeof r.value==='string'&&r.value.startsWith('data:image/')){const bi=document.getElementById('bookingImage');bi.src=r.value;document.getElementById('bookingImageWrap').hidden=false}})}}catch(e){console.warn('تنظیمات تصویر بارگذاری نشد',e)}finally{cal.draw()}})();
 document.getElementById('bf').onsubmit=async e=>{e.preventDefault();
 const f=Object.fromEntries(new FormData(e.target)),t=jtoday(),date=selDate,ok=document.getElementById('ok'),bad=m=>{ok.style.cssText='display:block;background:#ff8a8a33;color:var(--bad)';ok.textContent=m};
 if(!date)return bad('لطفاً تاریخ درخواستی را انتخاب کنید.');if(isOff(date,jmap()[date]))return bad('در این روز نوبت نداریم؛ روز دیگری را انتخاب کنید.');if(date<jstr(t.y,t.m,t.d))return bad('تاریخ انتخابی گذشته است؛ تاریخ امروز یا بعد را انتخاب کنید.');
@@ -110,7 +110,7 @@ ${I.length?`<div class="tw"><table class="rt"><thead><tr><th></th><th>تاریخ
 <br><button class="btn o s" onclick="closeRec()">خروج</button>`}
 </script>
 <script>
-rv(document.querySelectorAll('.hero h1,.hero p,.hero .btn'),'r');rv(document.querySelectorAll('.hero .al'),'l',.15);rv(document.querySelectorAll('.hero .vis'),'l',.2);
+rv(document.querySelectorAll('.hero p,.hero .btn'),'r');
 rv(document.querySelectorAll('section h2,section .sub'));rv(document.querySelectorAll('#services .card'));
 rv(document.querySelectorAll('#about .w>p'),'r');rv(document.querySelectorAll('#contact .card'),'z');rv(document.querySelectorAll('#booking form'));
 </script>
