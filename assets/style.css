@@ -982,3 +982,20 @@ body:has(> header) .rv.in{
   height:clamp(245px,75vw,285px)!important;
  }
 }
+
+
+/* Reserve the services section's space before Supabase data arrives, preventing the doctor bio from jumping on refresh */
+#highlights .hl-placeholder{
+ min-height:166px;border:1px solid #dfe8eb;border-radius:20px;
+ background:linear-gradient(110deg,#f3f7f8 25%,#e8f0f2 40%,#f3f7f8 60%);
+ background-size:200% 100%;
+}
+#highlights .hl-placeholder:last-child:nth-child(odd){
+ grid-column:1/-1;justify-self:center;width:calc(50% - 10px);
+}
+#highlights .hl-empty{grid-column:1/-1;margin:0;padding:18px;border:1px solid #e6eef0;border-radius:14px;color:#687b83;background:#f7fafb}
+@media(max-width:760px){
+ #highlights .hl-placeholder,#highlights .hl-placeholder:last-child:nth-child(odd){
+  min-height:108px;width:100%;grid-column:auto;justify-self:stretch;border-radius:16px;
+ }
+}
