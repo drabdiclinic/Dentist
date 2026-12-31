@@ -1094,3 +1094,9 @@ body:has(> header) .hero .booking-image-wrap{
 body:has(> header) .hero .booking-image-wrap img{
   border-radius:14px!important;
 }
+
+
+/* Homepage hero: make only the surrounding section background pure white */
+body:has(> header) .hero{
+  background:#fff!important;
+}
