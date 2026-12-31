@@ -11,6 +11,25 @@
 .gallery-admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .gallery-admin-actions .btn{flex:1}
 @media(max-width:760px){.gallery-admin-grid{grid-template-columns:minmax(0,1fr);gap:10px}}
+
+.patient-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.patient-backup-card{margin:14px 0;border:1px solid #b8e6ed;background:linear-gradient(135deg,#fff,#f4fbfc)}
+.patient-backup-card h3{margin:0 0 8px;color:var(--n)}
+.patient-backup-card .sub{margin:6px 0 12px}
+.patient-backup-card label.btn{display:inline-flex;align-items:center;cursor:pointer}
+.patient-backup-card #patientBackupStatus{margin:10px 0 0;overflow-wrap:anywhere}
+.patient-pdf-page{font-family:Vazirmatn,Tahoma,sans-serif;color:#18374a;direction:rtl}
+.patient-pdf-page h1,.patient-pdf-page h2,.patient-pdf-page h3{color:#087783}
+.patient-pdf-page .pdf-head{border-bottom:3px solid #00b4d8;padding:0 0 14px;margin-bottom:18px}
+.patient-pdf-page .pdf-card{border:1px solid #d6e5e9;border-radius:12px;padding:12px;margin:12px 0}
+.patient-pdf-page table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:11px}
+.patient-pdf-page th,.patient-pdf-page td{border:1px solid #cbdde2;padding:7px;text-align:right;vertical-align:top}
+.patient-pdf-page th{background:#e9f7f9;color:#075c6b}
+.patient-pdf-page .pdf-images{display:flex;gap:14px;flex-wrap:wrap}
+.patient-pdf-page .pdf-images figure{margin:0;width:46%}
+.patient-pdf-page .pdf-images img{width:100%;max-height:240px;object-fit:contain;border:1px solid #d6e5e9;border-radius:8px}
+.patient-pdf-page .pdf-muted{color:#667b84;font-size:10px}
+@media print{.patient-pdf-page .pdf-patient{break-after:page;page-break-after:always}.patient-pdf-page .pdf-patient:last-child{break-after:auto;page-break-after:auto}}
 </style></head><body>
 <div id="lg" class="login"><img src="assets/logo.png" alt=""><h2>ورود مدیریت</h2><br>
 <input id="em" type="email" placeholder="ایمیل مدیر" dir="ltr" autofocus><br><br><input id="pw" type="password" placeholder="رمز عبور" dir="ltr"><br><br><button class="btn" onclick="login()">ورود</button><p id="er" style="color:var(--bad)"></p></div>
@@ -45,7 +64,8 @@
 <div class="top2">
 <div class="card"><h3>جستجوی بیمار</h3><input id="sq" placeholder="بر اساس شماره تماس یا شماره پرونده" oninput="pgN=0;plist()"></div>
 <div class="card"><h3>افزودن بیمار</h3><div class="row"><input id="npn" placeholder="نام بیمار جدید"><input id="npp" placeholder="شماره تماس" inputmode="tel" dir="ltr"><input id="npf" placeholder="شماره پرونده" inputmode="numeric" dir="ltr"></div><button class="btn s" onclick="newP()">افزودن بیمار</button></div></div>
-<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h2>لیست پرونده‌های ثبت‌شده</h2><button class="btn o s" onclick="exportX()">⬇ خروجی Excel همه پرونده‌ها</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h2>لیست پرونده‌های ثبت‌شده</h2><div class="patient-tools"><button class="btn o s" onclick="exportPatientPdf()">خروجی PDF همه پرونده‌ها</button><button class="btn o s" onclick="exportX()">خروجی Excel</button></div></div>
+<div class="card patient-backup-card"><h3>پشتیبان‌گیری و بازیابی پرونده بیماران</h3><p class="sub">فایل پشتیبان شامل مشخصات بیماران، سوابق پزشکی، مراجعات، اقدامات درمانی، پرداخت‌ها، اقساط و تصاویر دندان‌هاست. فایل را در محل امن نگه دارید.</p><div class="patient-tools"><button class="btn s" type="button" onclick="downloadPatientBackup()">دریافت فایل پشتیبان کامل</button><label class="btn s o">انتخاب فایل برای بازیابی<input id="patientBackupFile" type="file" accept=".json,application/json" hidden onchange="restorePatientBackup(this)"></label></div><p id="patientBackupStatus" class="sub" role="status" aria-live="polite"></p></div>
 <div class="tw" id="pl"></div><div class="pgn" id="pg"></div></div>
 <div id="fv" hidden></div></div></div></div>
 <div class="mo" id="pm" hidden><div class="mb" id="pmb"></div></div>
@@ -186,7 +206,7 @@ $('fv').innerHTML=`<button class="btn s o" onclick="backL()">بازگشت به �
 <button class="btn s" onclick="saveNx()">ذخیره نوبت</button> <button class="btn s o" onclick="clrNx()">پاک کردن نوبت</button>
 <p style="margin-top:8px;color:var(--mut)">ثبت‌شده: ${p.next_date?fa(p.next_date)+' ساعت '+fa(p.next_time||''):'—'}</p></div>
 <div class="card discount-admin"><h3>کد تخفیف</h3><p class="sub">کد اختصاصی این بیمار را وارد و ذخیره کنید تا در پرونده بیمار نمایش داده شود.</p><div class="row"><input id="patientDiscountCode" maxlength="60" placeholder="مثلاً ABDI20" value="${esc(p.discount_code||'')}" dir="ltr"><button class="btn s" onclick="saveDiscountCode()">ذخیره کد تخفیف</button><button class="btn s o" onclick="clearDiscountCode()">حذف کد</button></div><p id="discountStatus" class="sub" role="status"></p></div>
-<br><button class="btn s d" onclick="delP()">حذف کل پرونده</button>`;
+<br><div class="patient-tools"><button class="btn s o" onclick="exportPatientPdf(cur)">خروجی PDF این پرونده</button><button class="btn s d" onclick="delP()">حذف کل پرونده</button></div>`;
 loadDentalImages();pager('vp',vpg,n,'goV');window.gn=jpicker($('ndp'));if(p.next_date){gn.set(p.next_date);$('nt2').value=p.next_time||''}}
 let dentalRows={};
 async function loadDentalImages(){
@@ -270,6 +290,94 @@ if(!m.length)A.push({...b,'ردیف':'','تاریخ مراجعه':'','شرح ا�
 const c1=['شماره پرونده','نام','تلفن','وضعیت','ردیف','تاریخ مراجعه','شرح اقدام','نوبت بعدی'],c2=['شماره پرونده','نام','نوع','قسط','تاریخ','مبلغ','تاریخ پرداخت','وضعیت پرداخت','توضیحات'];
 if(typeof XLSX!=='undefined'){const wb=XLSX.utils.book_new();[[A,c1,'پرونده‌ها'],[B,c2,'پرداخت‌ها']].forEach(([r,c,n])=>{const ws=XLSX.utils.json_to_sheet(r,{header:c});ws['!cols']=c.map(()=>({wch:18}));XLSX.utils.book_append_sheet(wb,ws,n)});wb.Workbook={Views:[{RTL:true}]};XLSX.writeFile(wb,'patients-files.xlsx')}
 else{const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"',dl=(r,c,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[c.map(q).join(',')].concat(r.map(x=>c.map(k=>q(x[k])).join(','))).join('\n')],{type:'text/csv'}));a.download=n;a.click()};dl(A,c1,'files.csv');dl(B,c2,'payments.csv')}}
+
+
+// ---- full patient backup and Persian PDF reports
+const PATIENT_BACKUP_FORMAT='abdi-patient-records-backup';
+const patientBackupTables=['patients','visits','treatments','payments','installments','patient_dental_images'];
+const backupStatus=m=>{const el=$('patientBackupStatus');if(el)el.textContent=m};
+const readAsDataUrl=blob=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error||new Error('read'));r.readAsDataURL(blob)});
+const dataUrlBlob=value=>{const parts=String(value).split(',');if(parts.length!==2)throw new Error('تصویر داخل فایل پشتیبان معتبر نیست.');const mime=(parts[0].match(/data:([^;]+)/)||[])[1]||'application/octet-stream';const raw=atob(parts[1]),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);return new Blob([bytes],{type:mime})};
+const saveJsonFile=(obj,name)=>{const blob=new Blob([JSON.stringify(obj)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)};
+async function downloadPatientBackup(){
+ backupStatus('در حال جمع‌آوری اطلاعات پرونده‌ها و تصاویر…');
+ try{
+  const data={};for(const table of patientBackupTables){const {data:rows,error}=await sb.from(table).select('*').order('id');if(error)throw error;data[table]=rows||[]}
+  const files=[];for(let i=0;i<data.patient_dental_images.length;i++){const row=data.patient_dental_images[i];backupStatus('در حال دریافت تصاویر پرونده‌ها ('+(i+1)+' از '+data.patient_dental_images.length+')…');const {data:blob,error}=await sb.storage.from('patient-dental-images').download(row.storage_path);if(error)throw error;files.push({storage_path:row.storage_path,content_type:blob.type||'application/octet-stream',data_url:await readAsDataUrl(blob)})}
+  const backup={format:PATIENT_BACKUP_FORMAT,version:1,created_at:new Date().toISOString(),project:'Abdi Orthodontic Clinic',data,files};
+  saveJsonFile(backup,'abdi-patient-backup-'+new Date().toISOString().slice(0,10)+'.json');
+  backupStatus('پشتیبان با موفقیت ساخته شد: '+fa(data.patients.length)+' بیمار، '+fa(files.length)+' تصویر و تمام سوابق وابسته.');
+ }catch(e){backupStatus('ساخت فایل پشتیبان ناموفق بود: '+(e.message||'خطای نامشخص'))}
+}
+async function restorePatientBackup(input){
+ const file=input.files&&input.files[0];if(!file)return;
+ try{
+  if(file.size>350*1024*1024)throw new Error('حجم فایل پشتیبان بیش از حد مجاز (۳۵۰ مگابایت) است.');
+  backupStatus('در حال بررسی فایل پشتیبان…');
+  const backup=JSON.parse(await file.text()),d=backup&&backup.data;
+  if(backup.format!==PATIENT_BACKUP_FORMAT||backup.version!==1||!d)throw new Error('این فایل، پشتیبان معتبر پرونده بیماران کلینیک نیست.');
+  for(const t of patientBackupTables)if(!Array.isArray(d[t]))throw new Error('ساختار جدول '+t+' در فایل ناقص است.');
+  if(!Array.isArray(backup.files))throw new Error('فهرست تصاویر فایل پشتیبان ناقص است.');
+  const ids=new Set(d.patients.map(x=>String(x.id)));
+  for(const t of ['visits','treatments','payments','installments','patient_dental_images'])for(const row of d[t])if(!ids.has(String(row.patient_id)))throw new Error('در فایل، رکوردی به بیمار ناموجود متصل شده است.');
+  if(d.patient_dental_images.length!==backup.files.length)throw new Error('تعداد تصاویر و اطلاعات تصاویر با هم مطابقت ندارد.');
+  const filePaths=new Set(backup.files.map(x=>x.storage_path));
+  for(const row of d.patient_dental_images)if(!filePaths.has(row.storage_path))throw new Error('یکی از تصاویر پرونده در فایل پشتیبان وجود ندارد.');
+  const summary='این عملیات تمام پرونده‌های فعلی و سوابق وابسته آن‌ها را حذف و اطلاعات فایل پشتیبان را جایگزین می‌کند. تعداد پرونده‌های فعلی: '+P.length+'؛ تعداد پرونده‌های فایل: '+d.patients.length+'. سایر بخش‌های سایت حذف نمی‌شوند. ادامه می‌دهید؟';
+  if(!confirm(summary)){backupStatus('بازیابی لغو شد؛ اطلاعات فعلی تغییری نکرد.');input.value='';return}
+  backupStatus('در حال آماده‌سازی تصاویر پشتیبان…');
+  const stamp='restore_'+Date.now(),uploaded=[];
+  const restoredData=JSON.parse(JSON.stringify(d));
+  try{
+   for(let i=0;i<backup.files.length;i++){
+    const item=backup.files[i],blob=dataUrlBlob(item.data_url),newPath=stamp+'/'+item.storage_path;
+    const {error}=await sb.storage.from('patient-dental-images').upload(newPath,blob,{upsert:false,contentType:item.content_type||blob.type||'application/octet-stream',cacheControl:'3600'});
+    if(error)throw error;uploaded.push(newPath);
+    const row=restoredData.patient_dental_images.find(x=>x.storage_path===item.storage_path);if(row)row.storage_path=newPath;
+    backupStatus('بارگذاری تصاویر پشتیبان: '+fa(i+1)+' از '+fa(backup.files.length));
+   }
+   const {data:oldRows,error:oldErr}=await sb.from('patient_dental_images').select('storage_path');if(oldErr)throw oldErr;
+   backupStatus('در حال جایگزینی امن اطلاعات پرونده‌ها…');
+   const {data:result,error}=await sb.rpc('restore_patient_records_backup',{p_payload:restoredData});
+   if(error)throw error;
+   const newPaths=uploaded;
+   const oldPaths=(oldRows||[]).map(x=>x.storage_path).filter(x=>!newPaths.includes(x));
+   if(oldPaths.length)await sb.storage.from('patient-dental-images').remove(oldPaths);
+   await loadP();await notif();if($('lv')){$('fv').hidden=true;$('lv').hidden=false}
+   backupStatus('بازیابی با موفقیت انجام شد. پرونده‌ها: '+fa(result.patients)+'، مراجعات: '+fa(result.visits)+'، اقدامات: '+fa(result.treatments)+'، پرداخت‌ها: '+fa(result.payments)+'، اقساط: '+fa(result.installments)+'، تصاویر: '+fa(result.patient_dental_images)+'.');
+  }catch(e){if(uploaded.length)await sb.storage.from('patient-dental-images').remove(uploaded);throw e}
+ }catch(e){backupStatus('بازیابی انجام نشد؛ اطلاعات قبلی پرونده‌ها دست‌نخورده باقی مانده‌اند. علت: '+(e.message||'خطای نامشخص'))}
+ finally{input.value=''}
+}
+const pdfText=x=>esc(x==null||x===''?'—':x);
+async function pdfImage(row){try{const {data,error}=await sb.storage.from('patient-dental-images').download(row.storage_path);if(error||!data)return '';return await readAsDataUrl(data)}catch(e){return ''}}
+async function exportPatientPdf(onlyId){
+ const win=window.open('','_blank');if(!win){alert('برای ساخت PDF، اجازه باز شدن پنجره جدید را در مرورگر فعال کنید.');return}
+ win.document.write('<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>گزارش پرونده بیماران</title></head><body style="font-family:Tahoma">در حال آماده‌سازی گزارش…</body></html>');
+ try{
+  const queries=await Promise.all(['patients','visits','treatments','payments','installments','patient_dental_images'].map(t=>sb.from(t).select('*').order('id')));
+  const names=['patients','visits','treatments','payments','installments','patient_dental_images'],data={};
+  queries.forEach((q,i)=>{if(q.error)throw q.error;data[names[i]]=q.data||[]});
+  let patients=data.patients;if(onlyId)patients=patients.filter(p=>String(p.id)===String(onlyId));
+  if(!patients.length)throw new Error('پرونده‌ای برای گزارش پیدا نشد.');
+  let html='';
+  for(let i=0;i<patients.length;i++){
+   const p=patients[i],vs=data.visits.filter(x=>x.patient_id===p.id),ts=data.treatments.filter(x=>x.patient_id===p.id),ps=data.payments.filter(x=>x.patient_id===p.id),ins=data.installments.filter(x=>x.patient_id===p.id),imgs=data.patient_dental_images.filter(x=>x.patient_id===p.id);
+   const imageHtml=[];for(const row of imgs){const src=await pdfImage(row);if(src)imageHtml.push('<figure><figcaption>'+(row.slot==='before'?'قبل از درمان':'بعد از درمان')+'</figcaption><img src="'+src+'"></figure>')}
+   const table=(headers,rows)=>'<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+(rows.length?rows.map(r=>'<tr>'+r.map(v=>'<td>'+pdfText(v)+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+headers.length+'">موردی ثبت نشده است.</td></tr>')+'</tbody></table>';
+   html+='<article class="pdf-patient"><div class="pdf-head"><h1>کلینیک ارتودنسی عبدی</h1><h2>گزارش پرونده بیمار</h2><div class="pdf-muted">شماره پرونده: '+pdfText(fa(p.file_no))+' · تاریخ تهیه: '+pdfText(fa(new Date().toLocaleDateString('fa-IR')))+' · '+fa(i+1)+' از '+fa(patients.length)+'</div></div>'+
+   '<section class="pdf-card"><h3>مشخصات بیمار</h3>'+table(['نام و نام خانوادگی','شماره تماس','وضعیت','نوبت بعدی'],[[p.name,fa(p.phone||'—'),p.status,(p.next_date?fa(p.next_date)+' '+fa(p.next_time||''):'—')]])+'<b>سابقه پزشکی:</b><p>'+pdfText(p.notes)+'</p><b>کد تخفیف:</b> '+pdfText(p.discount_code)+'</section>'+
+   '<section class="pdf-card"><h3>مراجعات و اقدامات ثبت‌شده</h3>'+table(['تاریخ مراجعه','شرح اقدام','پرداختی','بدهی'],vs.map(x=>[fa(x.date_j||''),x.descr,fa(x.paid||0),fa(x.debt||0)]))+'</section>'+
+   '<section class="pdf-card"><h3>اقدامات درمانی</h3>'+table(['تاریخ','شرح','هزینه'],ts.map(x=>[fa(x.date_j||''),x.descr,fa(x.cost||0)+' تومان']))+'</section>'+
+   '<section class="pdf-card"><h3>پرداخت‌ها</h3>'+table(['تاریخ','مبلغ','شرح'],ps.map(x=>[fa(x.date_j||''),fa(x.amount||0)+' تومان',x.descr]))+'</section>'+
+   '<section class="pdf-card"><h3>اقساط</h3>'+table(['نوع','قسط','سررسید','مبلغ','تاریخ پرداخت','وضعیت','توضیحات'],ins.map(x=>[x.kind,fa(x.seq||''),fa(x.due_j||''),fa(x.amount||0)+' تومان',fa(x.paid_j||''),x.paid?'پرداخت‌شده':'پرداخت‌نشده',x.note]))+'</section>'+
+   (imageHtml.length?'<section class="pdf-card"><h3>تصاویر دندان‌ها</h3><div class="pdf-images">'+imageHtml.join('')+'</div></section>':'')+'</article>';
+  }
+  win.document.open();win.document.write('<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>گزارش پرونده بیماران</title><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet"><style>@page{size:A4;margin:14mm}body{font-family:Vazirmatn,Tahoma,sans-serif;color:#18374a}.patient-pdf-page{direction:rtl}.pdf-head{border-bottom:3px solid #00b4d8;padding-bottom:12px;margin-bottom:14px}.pdf-head h1,.pdf-head h2,.pdf-card h3{color:#087783;margin:5px 0}.pdf-card{border:1px solid #d6e5e9;border-radius:10px;padding:10px;margin:10px 0;break-inside:avoid}table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:10px}th,td{border:1px solid #cbdde2;padding:6px;text-align:right;vertical-align:top}th{background:#e9f7f9;color:#075c6b}.pdf-muted{color:#667b84;font-size:10px}.pdf-images{display:flex;gap:12px;flex-wrap:wrap}.pdf-images figure{margin:0;width:46%}.pdf-images img{width:100%;max-height:230px;object-fit:contain;border:1px solid #d6e5e9;border-radius:8px}.pdf-patient{break-after:page;page-break-after:always}.pdf-patient:last-child{break-after:auto;page-break-after:auto}</style></head><body class="patient-pdf-page">'+html+'</body></html>');win.document.close();
+  const images=Array.from(win.document.images);await Promise.all(images.map(im=>im.complete?Promise.resolve():new Promise(resolve=>{im.onload=im.onerror=resolve})));
+  setTimeout(()=>{win.focus();win.print()},350);
+ }catch(e){win.document.body.innerHTML='<p dir="rtl">ساخت گزارش انجام نشد: '+pdfText(e.message||'خطای نامشخص')+'</p>';console.error(e)}
+}
 
 // ---- patient testimonials
 async function loadTestimonials(){
