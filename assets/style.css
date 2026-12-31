@@ -1084,3 +1084,13 @@ body:has(> header) header .w{
   border-radius:18px!important;
   box-shadow:0 0 5px #53e8ff99,0 0 14px #21cfff66,0 0 28px #21cfff33,inset 0 0 8px #53e8ff22!important;
 }
+
+
+/* Subtle rounded corners for the homepage doctor photo frame */
+body:has(> header) .hero .booking-image-wrap{
+  border-radius:14px!important;
+  overflow:hidden!important;
+}
+body:has(> header) .hero .booking-image-wrap img{
+  border-radius:14px!important;
+}
