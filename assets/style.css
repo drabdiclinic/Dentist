@@ -1076,3 +1076,11 @@ body:has(> header) .hero .doctor-credentials strong{
  white-space:nowrap!important;
  font-size:clamp(12px,3.8vw,17px)!important;
 }
+
+
+/* Neon outline around the homepage top navigation capsule */
+body:has(> header) header .w{
+  border:1px solid #53e8ff!important;
+  border-radius:18px!important;
+  box-shadow:0 0 5px #53e8ff99,0 0 14px #21cfff66,0 0 28px #21cfff33,inset 0 0 8px #53e8ff22!important;
+}
