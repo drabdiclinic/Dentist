@@ -1078,11 +1078,11 @@ body:has(> header) .hero .doctor-credentials strong{
 }
 
 
-/* Neon outline around the homepage top navigation capsule */
+/* Teal outline around the homepage top navigation capsule, matching the booking button */
 body:has(> header) header .w{
-  border:1px solid #32cfe8!important;
+  border:1px solid #00b4d8!important;
   border-radius:18px!important;
-  box-shadow:0 0 5px #53e8ff99,0 0 14px #21cfff66,0 0 28px #21cfff33,inset 0 0 8px #53e8ff22!important;
+  box-shadow:0 0 5px #00b4d899,0 0 14px #00b4d866,0 0 28px #00b4d833,inset 0 0 8px #00b4d822!important;
 }
 
 
